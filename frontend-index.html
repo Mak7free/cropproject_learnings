@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Learning Path | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Frontend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active"><a href="frontend-index.html">🏠 Frontend Intro</a></li>
+            <li class="nav-item"><a href="frontend-01-react-basics.html">⚛️ React Basics</a></li>
+            <li class="nav-item"><a href="frontend-02-components.html">🧩 Components</a></li>
+            <li class="nav-item"><a href="frontend-03-state.html">🔄 State & Effects</a></li>
+            <li class="nav-item"><a href="frontend-04-api.html">🌐 API Calls</a></li>
+            <li class="nav-item"><a href="frontend-05-routing.html">🛤️ Routing</a></li>
+            <li class="nav-item"><a href="frontend-06-plotly.html">📊 Charts with Plotly</a></li>
+            <li class="nav-item"><a href="frontend-quiz.html">📝 Quiz</a></li>
+        </ul>
+        <div style="padding: 16px; border-top: 1px solid var(--border-color); margin-top: auto;">
+            <a href="index.html" style="color: var(--text-muted); font-size: 13px;">← Database Path</a><br>
+            <a href="backend-index.html" style="color: var(--text-muted); font-size: 13px;">← Backend Path</a>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="hero">
+            <div class="hero-badge">React Frontend Development</div>
+            <h1>Building Interactive UIs with<br><span class="gradient-text">React, Vite & Plotly</span></h1>
+            <p class="hero-desc">Learn how to create a modern, responsive analytics dashboard. We'll cover React
+                fundamentals, component architecture, state management, API integration, and data visualization.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">6</div>
+                    <div class="stat-label">Modules</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">~2hr</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">React</div>
+                    <div class="stat-label">Framework</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>What You'll Build</h2>
+            <p>By the end of this path, you'll understand every part of our frontend:</p>
+
+            <div class="layer-diagram">
+                <div class="layer layer-frontend" style="flex-direction: column; align-items: flex-start;">
+                    <h3 style="margin: 0 0 16px 0;">Frontend Architecture</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%;">
+                        <div>
+                            <h4 style="color: var(--accent-cyan); margin-bottom: 8px;">📁 Structure</h4>
+                            <ul style="color: var(--text-secondary); line-height: 1.8; font-size: 14px;">
+                                <li><code>main.jsx</code> — Entry point</li>
+                                <li><code>App.jsx</code> — Router setup</li>
+                                <li><code>components/</code> — Reusable UI</li>
+                                <li><code>pages/</code> — Route pages</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--accent-cyan); margin-bottom: 8px;">🛠️ Technologies</h4>
+                            <ul style="color: var(--text-secondary); line-height: 1.8; font-size: 14px;">
+                                <li><strong>Vite</strong> — Build tool</li>
+                                <li><strong>React</strong> — UI framework</li>
+                                <li><strong>Tailwind</strong> — Styling</li>
+                                <li><strong>Plotly.js</strong> — Charts</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="modules-grid">
+            <h2>Learning Modules</h2>
+
+            <div class="module-card" onclick="window.location='frontend-01-react-basics.html'">
+                <div class="module-number">01</div>
+                <div class="module-content">
+                    <h3>React Basics</h3>
+                    <p>Understand what React is, why it's popular, and how Vite supercharges development.</p>
+                    <ul class="module-topics">
+                        <li>What is React?</li>
+                        <li>JSX syntax</li>
+                        <li>Vite dev server</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='frontend-02-components.html'">
+                <div class="module-number">02</div>
+                <div class="module-content">
+                    <h3>Components</h3>
+                    <p>Learn how to break UIs into reusable pieces and pass data between them.</p>
+                    <ul class="module-topics">
+                        <li>Functional components</li>
+                        <li>Props</li>
+                        <li>Component composition</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='frontend-03-state.html'">
+                <div class="module-number">03</div>
+                <div class="module-content">
+                    <h3>State & Effects</h3>
+                    <p>Master useState and useEffect — the hooks that power dynamic React apps.</p>
+                    <ul class="module-topics">
+                        <li>useState hook</li>
+                        <li>useEffect hook</li>
+                        <li>Loading states</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='frontend-04-api.html'">
+                <div class="module-number">04</div>
+                <div class="module-content">
+                    <h3>API Calls</h3>
+                    <p>Fetch data from the backend using axios and display it in your components.</p>
+                    <ul class="module-topics">
+                        <li>axios library</li>
+                        <li>async/await</li>
+                        <li>Error handling</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='frontend-05-routing.html'">
+                <div class="module-number">05</div>
+                <div class="module-content">
+                    <h3>Routing</h3>
+                    <p>Create a multi-page experience with React Router — no page reloads needed.</p>
+                    <ul class="module-topics">
+                        <li>React Router</li>
+                        <li>Routes & Links</li>
+                        <li>Navigation</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='frontend-06-plotly.html'">
+                <div class="module-number">06</div>
+                <div class="module-content">
+                    <h3>Charts with Plotly</h3>
+                    <p>Transform raw data into beautiful, interactive visualizations.</p>
+                    <ul class="module-topics">
+                        <li>react-plotly.js</li>
+                        <li>Chart types</li>
+                        <li>Customization</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Build UIs?</h2>
+            <p>Start with Module 1 to learn React fundamentals.</p>
+            <a href="frontend-01-react-basics.html" class="cta-button">Start Learning →</a>
+        </section>
+    </main>
+</body>
+
+</html>

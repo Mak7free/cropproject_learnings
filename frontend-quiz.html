@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontend Quiz | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .quiz-container {
+            max-width: 700px;
+        }
+
+        .question-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .question-number {
+            color: var(--accent-cyan);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results {
+            text-align: center;
+            padding: 40px;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 64px;
+            font-weight: 800;
+        }
+
+        .score.great {
+            color: var(--accent-green);
+        }
+
+        .score.good {
+            color: var(--accent-orange);
+        }
+
+        .score.retry {
+            color: var(--accent-rose);
+        }
+
+        .explanation {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Frontend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="frontend-index.html">🏠 Frontend Intro</a></li>
+            <li class="nav-item"><a href="frontend-01-react-basics.html">⚛️ React Basics</a></li>
+            <li class="nav-item"><a href="frontend-02-components.html">🧩 Components</a></li>
+            <li class="nav-item"><a href="frontend-03-state.html">🔄 State & Effects</a></li>
+            <li class="nav-item"><a href="frontend-04-api.html">🌐 API Calls</a></li>
+            <li class="nav-item"><a href="frontend-05-routing.html">🛤️ Routing</a></li>
+            <li class="nav-item"><a href="frontend-06-plotly.html">📊 Charts with Plotly</a></li>
+            <li class="nav-item active"><a href="frontend-quiz.html">📝 Quiz</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📝 Frontend Knowledge Quiz</h1>
+            <p class="subtitle">Test your understanding of React, State, and Plotly</p>
+        </header>
+
+        <div class="quiz-container" id="quiz">
+            <div class="question-card" data-correct="c">
+                <div class="question-number">Question 1 of 7</div>
+                <div class="question-text">What is JSX?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> A new programming language
+                    </div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> A CSS framework</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> HTML-like syntax that
+                        compiles to JavaScript</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> A database query language
+                    </div>
+                </div>
+                <div class="explanation">✅ JSX lets you write HTML-like code in JavaScript. It gets compiled to
+                    React.createElement() calls.</div>
+            </div>
+
+            <div class="question-card" data-correct="a">
+                <div class="question-number">Question 2 of 7</div>
+                <div class="question-text">What does useState return?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> An array with [currentValue,
+                        setterFunction]</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Just the current value</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> An object with state and
+                        setState</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> A boolean indicating success
+                    </div>
+                </div>
+                <div class="explanation">✅ useState returns [value, setValue]. You use array destructuring to get both.
+                </div>
+            </div>
+
+            <div class="question-card" data-correct="b">
+                <div class="question-number">Question 3 of 7</div>
+                <div class="question-text">When does useEffect with an empty dependency array [] run?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> After every render</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Once, when the component
+                        first mounts</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> Never</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> When props change</div>
+                </div>
+                <div class="explanation">✅ An empty array means "no dependencies" — the effect runs once on mount and
+                    never re-runs.</div>
+            </div>
+
+            <div class="question-card" data-correct="d">
+                <div class="question-number">Question 4 of 7</div>
+                <div class="question-text">What is the purpose of the "children" prop?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> To pass arrays to components
+                    </div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> To create child components
+                    </div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> To inherit from parent
+                        classes</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> To access content placed
+                        between opening/closing tags</div>
+                </div>
+                <div class="explanation">✅ `children` contains whatever you put BETWEEN the component's tags, enabling
+                    wrapper components.</div>
+            </div>
+
+            <div class="question-card" data-correct="a">
+                <div class="question-number">Question 5 of 7</div>
+                <div class="question-text">Why use NavLink instead of Link in React Router?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> NavLink can apply "active"
+                        styling to current route</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Link doesn't work in React
+                        Router v6</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> NavLink is faster</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> There's no difference</div>
+                </div>
+                <div class="explanation">✅ NavLink provides an `isActive` prop in its className function, perfect for
+                    highlighting the current page.</div>
+            </div>
+
+            <div class="question-card" data-correct="c">
+                <div class="question-number">Question 6 of 7</div>
+                <div class="question-text">In axios, where is the response data located?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> response.body</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> response.json</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> response.data</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> response.content</div>
+                </div>
+                <div class="explanation">✅ axios automatically parses JSON and puts it in `response.data`.</div>
+            </div>
+
+            <div class="question-card" data-correct="b">
+                <div class="question-number">Question 7 of 7</div>
+                <div class="question-text">What two main props does the Plotly &lt;Plot&gt; component need?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> values and options</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> data and layout</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> x and y</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> config and style</div>
+                </div>
+                <div class="explanation">✅ `data` defines WHAT to show (values, chart type), `layout` defines HOW it
+                    looks (colors, axes, size).</div>
+            </div>
+
+            <button class="submit-btn" onclick="submitQuiz()">Submit Answers</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="score" id="score">0/7</div>
+            <p id="message"></p>
+            <div style="margin-top: 24px; display: flex; gap: 16px; justify-content: center;">
+                <a href="frontend-index.html" class="cta-button" style="background: var(--bg-surface);">Back to Path</a>
+                <a href="index.html" class="cta-button">All Learning Paths</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function submitQuiz() {
+            let correct = 0;
+            document.querySelectorAll('.question-card').forEach(card => {
+                const correctAnswer = card.dataset.correct;
+                const selected = card.querySelector('.option.selected');
+                const explanation = card.querySelector('.explanation');
+                if (selected) {
+                    if (selected.dataset.value === correctAnswer) {
+                        correct++;
+                        selected.classList.add('correct');
+                    } else {
+                        selected.classList.add('incorrect');
+                        card.querySelector(`[data-value="${correctAnswer}"]`).classList.add('correct');
+                    }
+                }
+                explanation.classList.add('show');
+            });
+            const scoreEl = document.getElementById('score');
+            const messageEl = document.getElementById('message');
+            scoreEl.textContent = `${correct}/7`;
+            if (correct >= 6) { scoreEl.classList.add('great'); messageEl.textContent = '🎉 Excellent! You\'re a React pro!'; }
+            else if (correct >= 4) { scoreEl.classList.add('good'); messageEl.textContent = '👍 Good job! Review the modules you missed.'; }
+            else { scoreEl.classList.add('retry'); messageEl.textContent = '📚 Keep learning! Review the modules and try again.'; }
+            document.getElementById('results').classList.add('show');
+            document.querySelector('.submit-btn').disabled = true;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State & Effects | Frontend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Frontend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="frontend-index.html">🏠 Frontend Intro</a></li>
+            <li class="nav-item"><a href="frontend-01-react-basics.html">⚛️ React Basics</a></li>
+            <li class="nav-item"><a href="frontend-02-components.html">🧩 Components</a></li>
+            <li class="nav-item active"><a href="frontend-03-state.html">🔄 State & Effects</a></li>
+            <li class="nav-item"><a href="frontend-04-api.html">🌐 API Calls</a></li>
+            <li class="nav-item"><a href="frontend-05-routing.html">🛤️ Routing</a></li>
+            <li class="nav-item"><a href="frontend-06-plotly.html">📊 Charts with Plotly</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🔄 State & Effects</h1>
+            <p class="subtitle">Master useState and useEffect — the hooks that make React apps dynamic</p>
+        </header>
+
+        <section class="section">
+            <h2>What is State?</h2>
+            <p><strong>State</strong> is data that can change over time. When state changes, React automatically
+                re-renders the component to show the new data.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0;">
+                <div
+                    style="background: var(--bg-surface); padding: 20px; border-radius: 12px; border: 1px solid var(--border-color);">
+                    <h4 style="color: var(--accent-rose); margin-top: 0;">❌ Regular Variable</h4>
+                    <div class="code-block" style="margin: 12px 0;">
+                        <span class="keyword">let</span> count = <span class="number">0</span>;
+                        count = count + <span class="number">1</span>;
+                        <span class="comment">// UI won't update!</span>
+                    </div>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Changing a regular variable doesn't
+                        trigger a re-render.</p>
+                </div>
+                <div
+                    style="background: var(--bg-surface); padding: 20px; border-radius: 12px; border: 1px solid var(--accent-green);">
+                    <h4 style="color: var(--accent-green); margin-top: 0;">✅ useState Hook</h4>
+                    <div class="code-block" style="margin: 12px 0;">
+                        <span class="keyword">const</span> [count, setCount] = useState(<span class="number">0</span>);
+                        setCount(count + <span class="number">1</span>);
+                        <span class="comment">// UI updates!</span>
+                    </div>
+                    <p style="font-size: 14px; color: var(--text-secondary);">Calling the setter triggers a re-render.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>The useState Hook</h2>
+            <p><code>useState</code> returns an array with two items:</p>
+
+            <div class="code-block">
+                <span class="keyword">import</span> { useState } <span class="keyword">from</span> <span
+                    class="string">'react'</span>;
+
+                <span class="keyword">function</span> <span class="function">Counter</span>() {
+                <span class="comment">// Destructure the array: [currentValue, setterFunction]</span>
+                <span class="keyword">const</span> [count, setCount] = useState(<span class="number">0</span>);
+                <span class="comment">// ↑ ↑ ↑</span>
+                <span class="comment">// current setter initial</span>
+                <span class="comment">// value function value</span>
+
+                <span class="keyword">return</span> (
+                <span class="string">&lt;div&gt;</span>
+                <span class="string">&lt;p&gt;</span>Count: {count}<span class="string">&lt;/p&gt;</span>
+                <span class="string">&lt;button onClick={() =&gt; setCount(count + 1)}&gt;</span>
+                Increment
+                <span class="string">&lt;/button&gt;</span>
+                <span class="string">&lt;/div&gt;</span>
+                );
+                }
+            </div>
+
+            <h3>State in Our Project</h3>
+            <p>Every page uses state to hold the API data:</p>
+            <div class="code-block">
+                <span class="comment">// DominancePage.jsx</span>
+                <span class="keyword">const</span> [data, setData] = useState([]); <span class="comment">// Chart
+                    data</span>
+                <span class="keyword">const</span> [loading, setLoading] = useState(<span class="keyword">true</span>);
+                <span class="comment">// Loading indicator</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>The useEffect Hook</h2>
+            <p><code>useEffect</code> runs code AFTER your component renders. It's used for:</p>
+            <ul>
+                <li>Fetching data from APIs</li>
+                <li>Setting up subscriptions</li>
+                <li>Manually changing the DOM</li>
+            </ul>
+
+            <div class="code-block">
+                <span class="keyword">import</span> { useEffect } <span class="keyword">from</span> <span
+                    class="string">'react'</span>;
+
+                <span class="keyword">function</span> <span class="function">DataPage</span>() {
+                <span class="keyword">const</span> [data, setData] = useState([]);
+
+                <span class="comment">// useEffect takes two arguments:</span>
+                <span class="comment">// 1. A function to run</span>
+                <span class="comment">// 2. A dependency array (when to re-run)</span>
+
+                useEffect(() => {
+                <span class="comment">// This runs AFTER the component mounts</span>
+                console.log(<span class="string">"Component mounted!"</span>);
+
+                <span class="comment">// Fetch data here...</span>
+                fetchData().then(result => setData(result));
+
+                }, []); <span class="comment">// Empty array = run only once on mount</span>
+
+                <span class="keyword">return</span> <span class="string">&lt;div&gt;</span>{data.length} items
+                loaded<span class="string">&lt;/div&gt;</span>;
+                }
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Dependency Array Explained</h2>
+            <p>The second argument to useEffect controls WHEN it runs:</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Dependency Array</th>
+                    <th>When Effect Runs</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><code>[]</code> (empty)</td>
+                    <td>Once, when component mounts</td>
+                    <td>Initial data fetch</td>
+                </tr>
+                <tr>
+                    <td><code>[value]</code></td>
+                    <td>When <code>value</code> changes</td>
+                    <td>Re-fetch when filter changes</td>
+                </tr>
+                <tr>
+                    <td>No array</td>
+                    <td>After every render</td>
+                    <td>Rare, usually a mistake</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Real Example: Volatility Page</h2>
+            <p>Here's how our VolatilityPage uses both hooks:</p>
+
+            <div class="code-block">
+                <span class="keyword">function</span> <span class="function">VolatilityPage</span>() {
+                <span class="comment">// 1. Initialize state</span>
+                <span class="keyword">const</span> [data, setData] = useState([]);
+                <span class="keyword">const</span> [loading, setLoading] = useState(<span class="keyword">true</span>);
+
+                <span class="comment">// 2. Fetch data when component mounts</span>
+                useEffect(() => {
+                <span class="keyword">const</span> fetchData = <span class="keyword">async</span> () => {
+                <span class="keyword">try</span> {
+                <span class="keyword">const</span> response = <span class="keyword">await</span> axios.get(
+                <span class="string">'http://localhost:8000/api/volatility'</span>
+                );
+                setData(response.data); <span class="comment">// Update data state</span>
+                } <span class="keyword">catch</span> (error) {
+                console.error(<span class="string">"Error:"</span>, error);
+                } <span class="keyword">finally</span> {
+                setLoading(<span class="keyword">false</span>); <span class="comment">// Hide loader</span>
+                }
+                };
+                fetchData();
+                }, []); <span class="comment">// Empty array = run once</span>
+
+                <span class="comment">// 3. Show loading spinner while fetching</span>
+                <span class="keyword">if</span> (loading) {
+                <span class="keyword">return</span> <span class="string">&lt;div className="spinner" /&gt;</span>;
+                }
+
+                <span class="comment">// 4. Render chart with loaded data</span>
+                <span class="keyword">return</span> <span class="string">&lt;Plot data={data} /&gt;</span>;
+                }
+            </div>
+
+            <div class="info-box tip">
+                <div class="info-box-title">💡 The Loading Pattern</div>
+                <p>Always track loading state! This prevents rendering an empty chart before data arrives. Show a
+                    spinner or skeleton while <code>loading</code> is true.</p>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="frontend-02-components.html" class="prev-page">← Components</a>
+            <a href="frontend-04-api.html" class="next-page">API Calls →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

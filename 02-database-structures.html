@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Database Structures | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Learning Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">🏠 Introduction</a></li>
+            <li class="nav-item"><a href="01-csv-to-database.html">📊 CSV to Database</a></li>
+            <li class="nav-item active"><a href="02-database-structures.html">🗄️ Database Structures</a></li>
+            <li class="nav-item"><a href="03-table-rules.html">📐 Table Design Rules</a></li>
+            <li class="nav-item"><a href="04-database-visualization.html">🎨 DB Visualization</a></li>
+            <li class="nav-item"><a href="05-backend-integration.html">⚙️ Backend & DB</a></li>
+        </ul>
+        <div class="progress-section">
+            <div class="progress-label">Your Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%"></div>
+            </div>
+            <div class="progress-text">2 / 5 Modules</div>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🗄️ Database Structures</h1>
+            <p class="subtitle">Understanding common database patterns, relationships, and data formats</p>
+        </header>
+
+        <section class="section">
+            <h2>Types of Databases</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0;">
+                <div
+                    style="background: var(--bg-surface); border: 2px solid var(--accent-blue); border-radius: 12px; padding: 24px;">
+                    <h3 style="color: var(--accent-blue); margin-top: 0;">📊 Relational (SQL)</h3>
+                    <p>Data organized in <strong>tables with rows and columns</strong>. Tables are linked by keys.</p>
+                    <ul style="color: var(--text-secondary); font-size: 14px;">
+                        <li>PostgreSQL ✓ (we use this)</li>
+                        <li>MySQL</li>
+                        <li>SQLite</li>
+                        <li>Microsoft SQL Server</li>
+                    </ul>
+                    <div
+                        style="margin-top: 16px; padding: 12px; background: var(--bg-dark); border-radius: 8px; font-size: 13px;">
+                        <strong>Best for:</strong> Structured data with clear relationships
+                    </div>
+                </div>
+
+                <div
+                    style="background: var(--bg-surface); border: 2px solid var(--accent-green); border-radius: 12px; padding: 24px;">
+                    <h3 style="color: var(--accent-green); margin-top: 0;">📄 NoSQL (Document)</h3>
+                    <p>Data stored as <strong>flexible JSON-like documents</strong>. No fixed schema.</p>
+                    <ul style="color: var(--text-secondary); font-size: 14px;">
+                        <li>MongoDB</li>
+                        <li>Firebase</li>
+                        <li>CouchDB</li>
+                        <li>Amazon DynamoDB</li>
+                    </ul>
+                    <div
+                        style="margin-top: 16px; padding: 12px; background: var(--bg-dark); border-radius: 8px; font-size: 13px;">
+                        <strong>Best for:</strong> Rapidly changing data, nested structures
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box note">
+                <div class="info-box-title">💡 Why We Chose PostgreSQL</div>
+                <p>Our crop data has clear relationships (states → districts → statistics) and benefits from SQL's
+                    powerful aggregation queries (SUM, AVG, GROUP BY). Relational databases excel at analytical
+                    workloads.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Understanding Keys</h2>
+            <p>Keys are how relational databases link tables together. There are two main types:</p>
+
+            <h3>🔑 Primary Key (PK)</h3>
+            <p>A unique identifier for each row in a table. Every table should have one.</p>
+
+            <div class="db-table-visual" style="max-width: 300px;">
+                <div class="db-table-header">
+                    <span class="icon">📍</span> states
+                </div>
+                <div class="db-table-columns">
+                    <div class="db-column" style="background: rgba(245, 158, 11, 0.1);">
+                        <span class="db-column-name">id</span>
+                        <span class="db-column-type">SERIAL</span>
+                        <span class="db-column-key pk">PK</span>
+                    </div>
+                    <div class="db-column">
+                        <span class="db-column-name">name</span>
+                        <span class="db-column-type">VARCHAR</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <span class="comment">-- id = 1 is unique, guaranteed to identify exactly one state</span>
+                <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> states <span
+                    class="keyword">WHERE</span> id = <span class="number">1</span>;
+                <span class="comment">-- Returns: 1 | "chhattisgarh"</span>
+            </div>
+
+            <h3>🔗 Foreign Key (FK)</h3>
+            <p>A reference to a primary key in another table. This creates the <strong>relationship</strong>.</p>
+
+            <div class="db-table-visual" style="max-width: 350px;">
+                <div class="db-table-header">
+                    <span class="icon">🏘️</span> districts
+                </div>
+                <div class="db-table-columns">
+                    <div class="db-column">
+                        <span class="db-column-name">id</span>
+                        <span class="db-column-type">SERIAL</span>
+                        <span class="db-column-key pk">PK</span>
+                    </div>
+                    <div class="db-column" style="background: rgba(139, 92, 246, 0.1);">
+                        <span class="db-column-name">state_id</span>
+                        <span class="db-column-type">INTEGER</span>
+                        <span class="db-column-key fk">FK → states.id</span>
+                    </div>
+                    <div class="db-column">
+                        <span class="db-column-name">name</span>
+                        <span class="db-column-type">VARCHAR</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <span class="comment">-- state_id links each district to its parent state</span>
+                <span class="keyword">SELECT</span> d.name, s.name <span class="keyword">AS</span> state
+                <span class="keyword">FROM</span> districts d
+                <span class="keyword">JOIN</span> states s <span class="keyword">ON</span> d.state_id = s.id;
+
+                <span class="comment">-- Returns:</span>
+                <span class="comment">-- "durg" | "chhattisgarh"</span>
+                <span class="comment">-- "indore" | "madhya pradesh"</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Relationship Types</h2>
+
+            <h3>1️⃣ One-to-Many (1:N)</h3>
+            <p>The most common relationship. One parent has many children.</p>
+
+            <div style="display: flex; align-items: center; gap: 24px; margin: 20px 0; flex-wrap: wrap;">
+                <div class="db-table-visual" style="max-width: 200px; margin: 0;">
+                    <div class="db-table-header" style="font-size: 14px;">states</div>
+                    <div class="db-table-columns">
+                        <div class="db-column" style="padding: 8px 12px;">
+                            <span class="db-column-name">id: 1</span>
+                        </div>
+                        <div class="db-column" style="padding: 8px 12px;">
+                            <span class="db-column-name">name: "Gujarat"</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="font-size: 32px; color: var(--accent-cyan);">→</div>
+
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <div
+                        style="background: var(--bg-surface); padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 14px;">
+                        district: "Ahmedabad" (state_id: 1)
+                    </div>
+                    <div
+                        style="background: var(--bg-surface); padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 14px;">
+                        district: "Surat" (state_id: 1)
+                    </div>
+                    <div
+                        style="background: var(--bg-surface); padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 14px;">
+                        district: "Vadodara" (state_id: 1)
+                    </div>
+                </div>
+            </div>
+
+            <p><strong>In our project:</strong></p>
+            <ul style="color: var(--text-secondary);">
+                <li>One <strong>state</strong> has many <strong>districts</strong></li>
+                <li>One <strong>district</strong> has many <strong>crop_statistics</strong> records</li>
+                <li>One <strong>crop</strong> has many <strong>crop_statistics</strong> records</li>
+            </ul>
+
+            <h3>🔄 Many-to-Many (N:M)</h3>
+            <p>When items on both sides can link to multiple items. Requires a <strong>junction table</strong>.</p>
+
+            <div class="info-box tip">
+                <div class="info-box-title">💡 Our crop_statistics Table</div>
+                <p><code>crop_statistics</code> is essentially a junction table between <code>districts</code> and
+                    <code>crops</code>. A district can grow many crops, and a crop can be grown in many districts.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Data Formats Comparison</h2>
+
+            <table class="data-table">
+                <tr>
+                    <th>Format</th>
+                    <th>Structure</th>
+                    <th>Best For</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><strong>CSV</strong></td>
+                    <td>Flat, comma-separated</td>
+                    <td>Simple exports, spreadsheets</td>
+                    <td>state,district,year,area</td>
+                </tr>
+                <tr>
+                    <td><strong>JSON</strong></td>
+                    <td>Nested, key-value pairs</td>
+                    <td>APIs, web data transfer</td>
+                    <td>{"state": "Gujarat", "districts": [...]}</td>
+                </tr>
+                <tr>
+                    <td><strong>SQL Tables</strong></td>
+                    <td>Relational, normalized</td>
+                    <td>Backend storage, analytics</td>
+                    <td>Multiple linked tables</td>
+                </tr>
+                <tr>
+                    <td><strong>XML</strong></td>
+                    <td>Hierarchical, tagged</td>
+                    <td>Config files, legacy systems</td>
+                    <td>&lt;state name="Gujarat"&gt;</td>
+                </tr>
+            </table>
+
+            <div class="code-block">
+                <span class="comment">/* Same data in different formats */</span>
+
+                <span class="comment">// CSV (flat)</span>
+                Gujarat,Ahmedabad,2020,150.5
+
+                <span class="comment">// JSON (nested)</span>
+                {
+                <span class="string">"state"</span>: <span class="string">"Gujarat"</span>,
+                <span class="string">"district"</span>: <span class="string">"Ahmedabad"</span>,
+                <span class="string">"year"</span>: <span class="number">2020</span>,
+                <span class="string">"area"</span>: <span class="number">150.5</span>
+                }
+
+                <span class="comment">-- SQL (normalized across tables)</span>
+                states: id=<span class="number">1</span>, name=<span class="string">'Gujarat'</span>
+                districts: id=<span class="number">10</span>, state_id=<span class="number">1</span>, name=<span
+                    class="string">'Ahmedabad'</span>
+                crop_statistics: district_id=<span class="number">10</span>, year=<span class="number">2020</span>,
+                area=<span class="number">150.5</span>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="01-csv-to-database.html" class="prev-page">← CSV to Database</a>
+            <a href="03-table-rules.html" class="next-page">Table Design Rules →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

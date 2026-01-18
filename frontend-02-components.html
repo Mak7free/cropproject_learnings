@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Components | Frontend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Frontend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="frontend-index.html">🏠 Frontend Intro</a></li>
+            <li class="nav-item"><a href="frontend-01-react-basics.html">⚛️ React Basics</a></li>
+            <li class="nav-item active"><a href="frontend-02-components.html">🧩 Components</a></li>
+            <li class="nav-item"><a href="frontend-03-state.html">🔄 State & Effects</a></li>
+            <li class="nav-item"><a href="frontend-04-api.html">🌐 API Calls</a></li>
+            <li class="nav-item"><a href="frontend-05-routing.html">🛤️ Routing</a></li>
+            <li class="nav-item"><a href="frontend-06-plotly.html">📊 Charts with Plotly</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🧩 Components</h1>
+            <p class="subtitle">Building reusable UI pieces and passing data between them</p>
+        </header>
+
+        <section class="section">
+            <h2>What is a Component?</h2>
+            <p>A <strong>component</strong> is a reusable piece of UI. Think of it like a custom HTML tag that you
+                define.</p>
+
+            <div class="code-block">
+                <span class="comment">// A simple component - just a function that returns JSX!</span>
+                <span class="keyword">function</span> <span class="function">WelcomeMessage</span>() {
+                <span class="keyword">return</span> <span class="string">&lt;h1&gt;</span>Welcome to Crop Analytics<span
+                    class="string">&lt;/h1&gt;</span>;
+                }
+
+                <span class="comment">// Using the component (like a custom tag)</span>
+                <span class="string">&lt;WelcomeMessage /&gt;</span>
+            </div>
+
+            <div class="info-box tip">
+                <div class="info-box-title">💡 Component Naming Rule</div>
+                <p>Component names MUST start with a capital letter. <code>&lt;welcomeMessage&gt;</code> would be
+                    treated as an HTML tag, not a React component.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Our Project's Components</h2>
+            <p>Let's look at the actual components in our Crop Analytics app:</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Component</th>
+                    <th>Purpose</th>
+                    <th>Location</th>
+                </tr>
+                <tr>
+                    <td><code>Sidebar</code></td>
+                    <td>Navigation menu on the left</td>
+                    <td>components/Sidebar.jsx</td>
+                </tr>
+                <tr>
+                    <td><code>Layout</code></td>
+                    <td>Wraps pages with sidebar + content area</td>
+                    <td>components/Layout.jsx</td>
+                </tr>
+                <tr>
+                    <td><code>ChartContainer</code></td>
+                    <td>Styled wrapper for charts with title</td>
+                    <td>components/ChartContainer.jsx</td>
+                </tr>
+                <tr>
+                    <td><code>Home</code></td>
+                    <td>Dashboard landing page</td>
+                    <td>pages/Home.jsx</td>
+                </tr>
+                <tr>
+                    <td><code>DominancePage</code></td>
+                    <td>Crop dominance chart</td>
+                    <td>pages/DominancePage.jsx</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Props: Passing Data to Components</h2>
+            <p><strong>Props</strong> (short for "properties") are how you pass data from a parent component to a child
+                component.</p>
+
+            <div class="code-block">
+                <span class="comment">// Parent component passes props</span>
+                <span class="string">&lt;ChartContainer
+                    title="Crop Dominance"
+                    description="Track how crop preferences changed over time"
+                    &gt;</span>
+                <span class="string">&lt;Plot data={chartData} /&gt;</span>
+                <span class="string">&lt;/ChartContainer&gt;</span>
+
+                <span class="comment">// Child component receives props</span>
+                <span class="keyword">function</span> <span class="function">ChartContainer</span>({ title, description,
+                children }) {
+                <span class="keyword">return</span> (
+                <span class="string">&lt;div className="chart-card"&gt;</span>
+                <span class="string">&lt;h2&gt;</span>{title}<span class="string">&lt;/h2&gt;</span>
+                <span class="string">&lt;p&gt;</span>{description}<span class="string">&lt;/p&gt;</span>
+                {children} <span class="comment">{/* Whatever was inside the tags */}</span>
+                <span class="string">&lt;/div&gt;</span>
+                );
+                }
+            </div>
+
+            <h3>Props Flow</h3>
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content"><strong>Parent</strong> passes data as attributes:
+                    <code>title="Crop Dominance"</code></div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content"><strong>Child</strong> receives as object:
+                    <code>{ title: "Crop Dominance" }</code></div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content"><strong>Destructuring</strong> extracts values:
+                    <code>({ title, description })</code></div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Real Example: ChartContainer</h2>
+            <p>Here's our actual ChartContainer component:</p>
+
+            <div class="code-block">
+                <span class="comment">// components/ChartContainer.jsx</span>
+                <span class="keyword">import</span> React <span class="keyword">from</span> <span
+                    class="string">'react'</span>;
+
+                <span class="keyword">const</span> <span class="function">ChartContainer</span> = ({ title, description,
+                children }) => {
+                <span class="keyword">return</span> (
+                <span class="string">&lt;div className="bg-surface/40 backdrop-blur-md border
+                    border-slate-800/60 rounded-2xl p-6"&gt;</span>
+
+                <span class="comment">{/* Header section */}</span>
+                <span class="string">&lt;div className="mb-8"&gt;</span>
+                <span class="string">&lt;h2 className="text-xl font-bold text-white"&gt;</span>
+                {title}
+                <span class="string">&lt;/h2&gt;</span>
+                {description && (
+                <span class="string">&lt;p className="text-sm text-slate-400"&gt;</span>
+                {description}
+                <span class="string">&lt;/p&gt;</span>
+                )}
+                <span class="string">&lt;/div&gt;</span>
+
+                <span class="comment">{/* Chart content (Plotly component) */}</span>
+                <span class="string">&lt;div className="min-h-[400px]"&gt;</span>
+                {children}
+                <span class="string">&lt;/div&gt;</span>
+
+                <span class="string">&lt;/div&gt;</span>
+                );
+                };
+
+                <span class="keyword">export default</span> ChartContainer;
+            </div>
+
+            <div class="info-box note">
+                <div class="info-box-title">📖 The <code>children</code> Prop</div>
+                <p><code>children</code> is a special prop that contains whatever you put BETWEEN the opening and
+                    closing tags. This lets you create wrapper components like ChartContainer.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Component Composition</h2>
+            <p>Components can contain other components, creating a tree structure:</p>
+
+            <div class="code-block">
+                <span class="comment">// The component tree for a page</span>
+
+                <span class="string">&lt;Layout&gt;</span> <span class="comment">{/* Wrapper */}</span>
+                <span class="string">&lt;Sidebar /&gt;</span> <span class="comment">{/* Navigation */}</span>
+                <span class="string">&lt;main&gt;</span>
+                <span class="string">&lt;DominancePage&gt;</span> <span class="comment">{/* Page content */}</span>
+                <span class="string">&lt;ChartContainer&gt;</span> <span class="comment">{/* Chart wrapper */}</span>
+                <span class="string">&lt;Plot /&gt;</span> <span class="comment">{/* Plotly chart */}</span>
+                <span class="string">&lt;/ChartContainer&gt;</span>
+                <span class="string">&lt;/DominancePage&gt;</span>
+                <span class="string">&lt;/main&gt;</span>
+                <span class="string">&lt;/Layout&gt;</span>
+            </div>
+
+            <p>Each component is responsible for its own piece of the UI. This makes code easier to understand, test,
+                and reuse!</p>
+        </section>
+
+        <nav class="page-nav">
+            <a href="frontend-01-react-basics.html" class="prev-page">← React Basics</a>
+            <a href="frontend-03-state.html" class="next-page">State & Effects →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routing | Frontend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Frontend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="frontend-index.html">🏠 Frontend Intro</a></li>
+            <li class="nav-item"><a href="frontend-01-react-basics.html">⚛️ React Basics</a></li>
+            <li class="nav-item"><a href="frontend-02-components.html">🧩 Components</a></li>
+            <li class="nav-item"><a href="frontend-03-state.html">🔄 State & Effects</a></li>
+            <li class="nav-item"><a href="frontend-04-api.html">🌐 API Calls</a></li>
+            <li class="nav-item active"><a href="frontend-05-routing.html">🛤️ Routing</a></li>
+            <li class="nav-item"><a href="frontend-06-plotly.html">📊 Charts with Plotly</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🛤️ Routing</h1>
+            <p class="subtitle">Navigate between pages without reloading — using React Router</p>
+        </header>
+
+        <section class="section">
+            <h2>What is Client-Side Routing?</h2>
+            <p>In traditional websites, clicking a link loads a new HTML page from the server. With <strong>client-side
+                    routing</strong>, React swaps components without a page reload — much faster!</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>Traditional</th>
+                    <th>React Router</th>
+                </tr>
+                <tr>
+                    <td>Page load</td>
+                    <td>Full HTML from server</td>
+                    <td>Swap component instantly</td>
+                </tr>
+                <tr>
+                    <td>Speed</td>
+                    <td>Slow (network round-trip)</td>
+                    <td>Instant</td>
+                </tr>
+                <tr>
+                    <td>State preserved?</td>
+                    <td>No, resets on each page</td>
+                    <td>Yes, app state persists</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Installing React Router</h2>
+            <div class="code-block">
+                npm install react-router-dom
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Our App's Route Setup</h2>
+            <p>Here's how we configure routes in <code>App.jsx</code>:</p>
+
+            <div class="code-block">
+                <span class="comment">// App.jsx</span>
+                <span class="keyword">import</span> { BrowserRouter, Routes, Route } <span class="keyword">from</span>
+                <span class="string">'react-router-dom'</span>;
+                <span class="keyword">import</span> Layout <span class="keyword">from</span> <span
+                    class="string">'./components/Layout'</span>;
+                <span class="keyword">import</span> Home <span class="keyword">from</span> <span
+                    class="string">'./pages/Home'</span>;
+                <span class="keyword">import</span> DominancePage <span class="keyword">from</span> <span
+                    class="string">'./pages/DominancePage'</span>;
+                <span class="comment">// ... more imports</span>
+
+                <span class="keyword">function</span> <span class="function">App</span>() {
+                <span class="keyword">return</span> (
+                <span class="string">&lt;BrowserRouter&gt;</span>
+                <span class="string">&lt;Layout&gt;</span>
+                <span class="string">&lt;Routes&gt;</span>
+                <span class="string">&lt;Route path="/" element={&lt;Home /&gt;} /&gt;</span>
+                <span class="string">&lt;Route path="/dominance" element={&lt;DominancePage /&gt;} /&gt;</span>
+                <span class="string">&lt;Route path="/efficiency" element={&lt;EfficiencyPage /&gt;} /&gt;</span>
+                <span class="string">&lt;Route path="/volatility" element={&lt;VolatilityPage /&gt;} /&gt;</span>
+                <span class="string">&lt;Route path="/production" element={&lt;ProductionPage /&gt;} /&gt;</span>
+                <span class="string">&lt;/Routes&gt;</span>
+                <span class="string">&lt;/Layout&gt;</span>
+                <span class="string">&lt;/BrowserRouter&gt;</span>
+                );
+                }
+            </div>
+
+            <h3>Key Components</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Component</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>&lt;BrowserRouter&gt;</code></td>
+                    <td>Wraps app, enables routing features</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;Routes&gt;</code></td>
+                    <td>Container for all route definitions</td>
+                </tr>
+                <tr>
+                    <td><code>&lt;Route&gt;</code></td>
+                    <td>Maps a URL path to a component</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Navigation with Link and NavLink</h2>
+            <p>Don't use <code>&lt;a&gt;</code> tags! They cause full page reloads. Use React Router's components:</p>
+
+            <div class="code-block">
+                <span class="keyword">import</span> { Link, NavLink } <span class="keyword">from</span> <span
+                    class="string">'react-router-dom'</span>;
+
+                <span class="comment">// Basic link (navigates without reload)</span>
+                <span class="string">&lt;Link to="/dominance"&gt;</span>View Crop Dominance<span
+                    class="string">&lt;/Link&gt;</span>
+
+                <span class="comment">// NavLink - adds "active" class when current</span>
+                <span class="string">&lt;NavLink
+                    to="/dominance"
+                    className={({ isActive }) =&gt;
+                    isActive ? "nav-link active" : "nav-link"
+                    }
+                    &gt;</span>
+                Dominance
+                <span class="string">&lt;/NavLink&gt;</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Our Sidebar Navigation</h2>
+            <p>Here's how the sidebar uses NavLink for active styling:</p>
+
+            <div class="code-block">
+                <span class="comment">// components/Sidebar.jsx</span>
+                <span class="keyword">const</span> navItems = [
+                { path: <span class="string">'/'</span>, icon: LayoutDashboard, label: <span
+                    class="string">'Dashboard'</span> },
+                { path: <span class="string">'/dominance'</span>, icon: Sprout, label: <span class="string">'Crop
+                    Dominance'</span> },
+                { path: <span class="string">'/efficiency'</span>, icon: Activity, label: <span class="string">'Yield
+                    Efficiency'</span> },
+                <span class="comment">// ... more items</span>
+                ];
+
+                <span class="keyword">return</span> (
+                <span class="string">&lt;nav&gt;</span>
+                {navItems.map((item) => (
+                <span class="string">&lt;NavLink
+                    key={item.path}
+                    to={item.path}
+                    className={({ isActive }) =&gt;
+                    isActive
+                    ? <span class="string">"text-primary bg-primary/10"</span> <span class="comment">// Active
+                        style</span>
+                    : <span class="string">"text-slate-400 hover:text-white"</span> <span class="comment">//
+                        Normal</span>
+                    }
+                    &gt;</span>
+                <span class="string">&lt;item.icon /&gt;</span>
+                {item.label}
+                <span class="string">&lt;/NavLink&gt;</span>
+                ))}
+                <span class="string">&lt;/nav&gt;</span>
+                );
+            </div>
+
+            <div class="info-box tip">
+                <div class="info-box-title">💡 NavLink's isActive</div>
+                <p>NavLink automatically knows if it matches the current URL. The <code>className</code> function
+                    receives <code>isActive</code> so you can style the current page differently!</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>How It Works Together</h2>
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content">User clicks <strong>"Yield Volatility"</strong> in sidebar</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content">NavLink navigates to <code>/volatility</code> (no page reload)</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content">React Router matches route → renders <code>&lt;VolatilityPage /&gt;</code>
+                </div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div class="flow-content">VolatilityPage's useEffect fetches <code>/api/volatility</code></div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">5</div>
+                <div class="flow-content">Data arrives → Chart renders</div>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="frontend-04-api.html" class="prev-page">← API Calls</a>
+            <a href="frontend-06-plotly.html" class="next-page">Charts with Plotly →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

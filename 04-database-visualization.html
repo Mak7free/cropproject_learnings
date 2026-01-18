@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Database Visualization | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Learning Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">🏠 Introduction</a></li>
+            <li class="nav-item"><a href="01-csv-to-database.html">📊 CSV to Database</a></li>
+            <li class="nav-item"><a href="02-database-structures.html">🗄️ Database Structures</a></li>
+            <li class="nav-item"><a href="03-table-rules.html">📐 Table Design Rules</a></li>
+            <li class="nav-item active"><a href="04-database-visualization.html">🎨 DB Visualization</a></li>
+            <li class="nav-item"><a href="05-backend-integration.html">⚙️ Backend & DB</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🎨 Database Visualization</h1>
+            <p class="subtitle">See our database schema with interactive CSS mockups</p>
+        </header>
+
+        <section class="section">
+            <h2>Entity-Relationship Diagram</h2>
+            <div class="db-diagram">
+                <div class="db-table-visual">
+                    <div class="db-table-header"><span class="icon">📍</span> states</div>
+                    <div class="db-table-columns">
+                        <div class="db-column"><span class="db-column-name">id</span><span
+                                class="db-column-key pk">PK</span></div>
+                        <div class="db-column"><span class="db-column-name">name</span><span
+                                class="db-column-type">VARCHAR</span></div>
+                    </div>
+                </div>
+
+                <div class="db-table-visual">
+                    <div class="db-table-header"><span class="icon">🏘️</span> districts</div>
+                    <div class="db-table-columns">
+                        <div class="db-column"><span class="db-column-name">id</span><span
+                                class="db-column-key pk">PK</span></div>
+                        <div class="db-column"><span class="db-column-name">state_id</span><span
+                                class="db-column-key fk">FK</span></div>
+                        <div class="db-column"><span class="db-column-name">name</span><span
+                                class="db-column-type">VARCHAR</span></div>
+                    </div>
+                </div>
+
+                <div class="db-table-visual">
+                    <div class="db-table-header"><span class="icon">🌾</span> crops</div>
+                    <div class="db-table-columns">
+                        <div class="db-column"><span class="db-column-name">id</span><span
+                                class="db-column-key pk">PK</span></div>
+                        <div class="db-column"><span class="db-column-name">name</span><span
+                                class="db-column-type">VARCHAR</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="db-table-visual" style="margin-top: 24px; max-width: 100%;">
+                <div class="db-table-header"><span class="icon">📊</span> crop_statistics (87,697 rows)</div>
+                <div class="db-table-columns">
+                    <div class="db-column"><span class="db-column-name">id</span><span
+                            class="db-column-key pk">PK</span></div>
+                    <div class="db-column"><span class="db-column-name">district_id</span><span
+                            class="db-column-key fk">FK → districts</span></div>
+                    <div class="db-column"><span class="db-column-name">crop_id</span><span class="db-column-key fk">FK
+                            → crops</span></div>
+                    <div class="db-column"><span class="db-column-name">year</span><span
+                            class="db-column-type">INTEGER</span></div>
+                    <div class="db-column"><span class="db-column-name">area_1000_ha</span><span
+                            class="db-column-type">NUMERIC</span></div>
+                    <div class="db-column"><span class="db-column-name">production_1000_tons</span><span
+                            class="db-column-type">NUMERIC</span></div>
+                    <div class="db-column"><span class="db-column-name">yield_kg_ha</span><span
+                            class="db-column-type">NUMERIC</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Sample Data</h2>
+            <h3>📍 states</h3>
+            <table class="data-table">
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>chhattisgarh</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>madhya pradesh</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>gujarat</td>
+                </tr>
+            </table>
+
+            <h3>🌾 crops</h3>
+            <table class="data-table">
+                <tr>
+                    <th>id</th>
+                    <th>name</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>rice</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>wheat</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>cotton</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Query Flow Example</h2>
+            <div class="code-block">
+                <span class="keyword">SELECT</span> s.name, d.name, c.name, cs.production_1000_tons
+                <span class="keyword">FROM</span> crop_statistics cs
+                <span class="keyword">JOIN</span> districts d <span class="keyword">ON</span> cs.district_id = d.id
+                <span class="keyword">JOIN</span> states s <span class="keyword">ON</span> d.state_id = s.id
+                <span class="keyword">JOIN</span> crops c <span class="keyword">ON</span> cs.crop_id = c.id
+                <span class="keyword">WHERE</span> s.name = <span class="string">'gujarat'</span> <span
+                    class="keyword">AND</span> c.name = <span class="string">'rice'</span>;
+            </div>
+            <p>This query traverses 4 tables using JOINs to answer: "What is rice production in Gujarat?"</p>
+        </section>
+
+        <nav class="page-nav">
+            <a href="03-table-rules.html" class="prev-page">← Table Design Rules</a>
+            <a href="05-backend-integration.html" class="next-page">Backend & DB →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

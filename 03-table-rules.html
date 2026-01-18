@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Table Design Rules | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Learning Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">🏠 Introduction</a></li>
+            <li class="nav-item"><a href="01-csv-to-database.html">📊 CSV to Database</a></li>
+            <li class="nav-item"><a href="02-database-structures.html">🗄️ Database Structures</a></li>
+            <li class="nav-item active"><a href="03-table-rules.html">📐 Table Design Rules</a></li>
+            <li class="nav-item"><a href="04-database-visualization.html">🎨 DB Visualization</a></li>
+            <li class="nav-item"><a href="05-backend-integration.html">⚙️ Backend & DB</a></li>
+        </ul>
+        <div class="progress-section">
+            <div class="progress-label">Your Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%"></div>
+            </div>
+            <div class="progress-text">3 / 5 Modules</div>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📐 Table Design Rules</h1>
+            <p class="subtitle">Master the principles that professionals use to create robust, efficient databases</p>
+        </header>
+
+        <section class="section">
+            <h2>The Three Normal Forms</h2>
+            <p><strong>Normalization</strong> is a systematic approach to organizing data. Each "normal form" builds on
+                the previous one.</p>
+
+            <h3>1NF: First Normal Form</h3>
+            <p><strong>Rule:</strong> Each cell contains only one value. No repeating groups.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0;">
+                <div>
+                    <div style="color: var(--accent-rose); font-weight: 600; margin-bottom: 8px;">❌ Violates 1NF</div>
+                    <table class="data-table">
+                        <tr>
+                            <th>state</th>
+                            <th>crops</th>
+                        </tr>
+                        <tr>
+                            <td>Gujarat</td>
+                            <td>rice, wheat, cotton</td>
+                        </tr>
+                    </table>
+                    <p style="font-size: 13px; color: var(--text-muted);">Multiple values in one cell!</p>
+                </div>
+                <div>
+                    <div style="color: var(--accent-green); font-weight: 600; margin-bottom: 8px;">✅ Follows 1NF</div>
+                    <table class="data-table">
+                        <tr>
+                            <th>state</th>
+                            <th>crop</th>
+                        </tr>
+                        <tr>
+                            <td>Gujarat</td>
+                            <td>rice</td>
+                        </tr>
+                        <tr>
+                            <td>Gujarat</td>
+                            <td>wheat</td>
+                        </tr>
+                        <tr>
+                            <td>Gujarat</td>
+                            <td>cotton</td>
+                        </tr>
+                    </table>
+                    <p style="font-size: 13px; color: var(--text-muted);">One value per cell</p>
+                </div>
+            </div>
+
+            <h3>2NF: Second Normal Form</h3>
+            <p><strong>Rule:</strong> Must be in 1NF + all non-key columns depend on the entire primary key.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0;">
+                <div>
+                    <div style="color: var(--accent-rose); font-weight: 600; margin-bottom: 8px;">❌ Violates 2NF</div>
+                    <table class="data-table">
+                        <tr>
+                            <th>student_id</th>
+                            <th>course_id</th>
+                            <th>course_name</th>
+                            <th>grade</th>
+                        </tr>
+                        <tr>
+                            <td>1</td>
+                            <td>CS101</td>
+                            <td>Intro to CS</td>
+                            <td>A</td>
+                        </tr>
+                    </table>
+                    <p style="font-size: 13px; color: var(--text-muted);">course_name depends only on course_id, not
+                        full key</p>
+                </div>
+                <div>
+                    <div style="color: var(--accent-green); font-weight: 600; margin-bottom: 8px;">✅ Follows 2NF</div>
+                    <div style="font-size: 13px; color: var(--text-secondary);">
+                        <strong>enrollments:</strong> student_id, course_id, grade<br>
+                        <strong>courses:</strong> course_id, course_name
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Split into separate tables
+                    </p>
+                </div>
+            </div>
+
+            <h3>3NF: Third Normal Form</h3>
+            <p><strong>Rule:</strong> Must be in 2NF + no transitive dependencies (non-key → non-key).</p>
+
+            <div class="info-box tip">
+                <div class="info-box-title">✅ Our Project is in 3NF</div>
+                <p>Our schema separates states, districts, crops, and statistics into their own tables. Each piece of
+                    data is stored exactly once and depends only on its table's primary key.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Naming Conventions</h2>
+            <p>Consistent naming makes your database easier to understand and maintain.</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Rule</th>
+                    <th>Example</th>
+                    <th>Avoid</th>
+                </tr>
+                <tr>
+                    <td>Use snake_case</td>
+                    <td><code>crop_statistics</code></td>
+                    <td><code>CropStatistics</code>, <code>cropstatistics</code></td>
+                </tr>
+                <tr>
+                    <td>Plural table names</td>
+                    <td><code>states</code>, <code>districts</code></td>
+                    <td><code>state</code>, <code>district</code></td>
+                </tr>
+                <tr>
+                    <td>Singular column names</td>
+                    <td><code>name</code>, <code>year</code></td>
+                    <td><code>names</code>, <code>years</code></td>
+                </tr>
+                <tr>
+                    <td>ID columns = table_id</td>
+                    <td><code>state_id</code>, <code>crop_id</code></td>
+                    <td><code>stateID</code>, <code>fk_state</code></td>
+                </tr>
+                <tr>
+                    <td>Descriptive names</td>
+                    <td><code>yield_kg_ha</code></td>
+                    <td><code>y</code>, <code>val1</code></td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Data Types</h2>
+            <p>Choosing the right data type ensures data integrity and query performance.</p>
+
+            <h3>Common PostgreSQL Types</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Type</th>
+                    <th>Use For</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>SERIAL</code></td>
+                    <td>Auto-incrementing IDs</td>
+                    <td><code>id SERIAL PRIMARY KEY</code></td>
+                </tr>
+                <tr>
+                    <td><code>INTEGER</code></td>
+                    <td>Whole numbers</td>
+                    <td>year, count, foreign keys</td>
+                </tr>
+                <tr>
+                    <td><code>NUMERIC(p,s)</code></td>
+                    <td>Precise decimals</td>
+                    <td>area_1000_ha NUMERIC(10,2)</td>
+                </tr>
+                <tr>
+                    <td><code>VARCHAR(n)</code></td>
+                    <td>Variable-length text</td>
+                    <td>name VARCHAR(255)</td>
+                </tr>
+                <tr>
+                    <td><code>TEXT</code></td>
+                    <td>Unlimited text</td>
+                    <td>description TEXT</td>
+                </tr>
+                <tr>
+                    <td><code>BOOLEAN</code></td>
+                    <td>True/False flags</td>
+                    <td>is_active BOOLEAN</td>
+                </tr>
+                <tr>
+                    <td><code>TIMESTAMP</code></td>
+                    <td>Date and time</td>
+                    <td>created_at TIMESTAMP</td>
+                </tr>
+            </table>
+
+            <div class="code-block">
+                <span class="comment">-- Our schema uses appropriate types</span>
+                <span class="keyword">CREATE TABLE</span> crop_statistics (
+                id <span class="function">SERIAL</span> <span class="keyword">PRIMARY KEY</span>,
+                district_id <span class="function">INTEGER</span> <span class="keyword">REFERENCES</span> districts(id),
+                crop_id <span class="function">INTEGER</span> <span class="keyword">REFERENCES</span> crops(id),
+                year <span class="function">INTEGER</span> <span class="keyword">NOT NULL</span>,
+                area_1000_ha <span class="function">NUMERIC</span>(<span class="number">10</span>, <span
+                    class="number">2</span>),
+                production_1000_tons <span class="function">NUMERIC</span>(<span class="number">10</span>, <span
+                    class="number">2</span>),
+                yield_kg_ha <span class="function">NUMERIC</span>(<span class="number">10</span>, <span
+                    class="number">2</span>)
+                );
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Constraints</h2>
+            <p>Constraints enforce rules at the database level, preventing bad data.</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Constraint</th>
+                    <th>Purpose</th>
+                    <th>Example</th>
+                </tr>
+                <tr>
+                    <td><code>PRIMARY KEY</code></td>
+                    <td>Unique identifier, not null</td>
+                    <td><code>id SERIAL PRIMARY KEY</code></td>
+                </tr>
+                <tr>
+                    <td><code>FOREIGN KEY</code></td>
+                    <td>Links to another table</td>
+                    <td><code>REFERENCES states(id)</code></td>
+                </tr>
+                <tr>
+                    <td><code>UNIQUE</code></td>
+                    <td>No duplicate values</td>
+                    <td><code>name VARCHAR(255) UNIQUE</code></td>
+                </tr>
+                <tr>
+                    <td><code>NOT NULL</code></td>
+                    <td>Value required</td>
+                    <td><code>year INTEGER NOT NULL</code></td>
+                </tr>
+                <tr>
+                    <td><code>CHECK</code></td>
+                    <td>Custom validation</td>
+                    <td><code>CHECK (year > 1900)</code></td>
+                </tr>
+                <tr>
+                    <td><code>DEFAULT</code></td>
+                    <td>Fallback value</td>
+                    <td><code>created_at DEFAULT NOW()</code></td>
+                </tr>
+            </table>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ ON DELETE CASCADE</div>
+                <p>When you delete a state, what happens to its districts? <code>ON DELETE CASCADE</code> automatically
+                    deletes related rows. Use carefully — it's powerful but can cause unintended data loss.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Indexes for Performance</h2>
+            <p>Indexes speed up queries but slow down writes. Add them for frequently-queried columns.</p>
+
+            <div class="code-block">
+                <span class="comment">-- Our schema includes these indexes</span>
+                <span class="keyword">CREATE INDEX</span> idx_crop_stats_year <span class="keyword">ON</span>
+                crop_statistics(year);
+                <span class="keyword">CREATE INDEX</span> idx_crop_stats_crop_id <span class="keyword">ON</span>
+                crop_statistics(crop_id);
+                <span class="keyword">CREATE INDEX</span> idx_crop_stats_district_id <span class="keyword">ON</span>
+                crop_statistics(district_id);
+
+                <span class="comment">-- Now queries like this are FAST:</span>
+                <span class="keyword">SELECT</span> * <span class="keyword">FROM</span> crop_statistics <span
+                    class="keyword">WHERE</span> year = <span class="number">2010</span>; <span class="comment">-- Uses
+                    index!</span>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="02-database-structures.html" class="prev-page">← Database Structures</a>
+            <a href="04-database-visualization.html" class="next-page">DB Visualization →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

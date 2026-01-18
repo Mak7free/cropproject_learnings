@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Calls | Frontend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Frontend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="frontend-index.html">🏠 Frontend Intro</a></li>
+            <li class="nav-item"><a href="frontend-01-react-basics.html">⚛️ React Basics</a></li>
+            <li class="nav-item"><a href="frontend-02-components.html">🧩 Components</a></li>
+            <li class="nav-item"><a href="frontend-03-state.html">🔄 State & Effects</a></li>
+            <li class="nav-item active"><a href="frontend-04-api.html">🌐 API Calls</a></li>
+            <li class="nav-item"><a href="frontend-05-routing.html">🛤️ Routing</a></li>
+            <li class="nav-item"><a href="frontend-06-plotly.html">📊 Charts with Plotly</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🌐 API Calls</h1>
+            <p class="subtitle">Fetch data from the backend using axios and display it in your components</p>
+        </header>
+
+        <section class="section">
+            <h2>Frontend ↔ Backend Communication</h2>
+            <p>The frontend and backend are separate applications. They communicate over HTTP:</p>
+
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content"><strong>Frontend</strong> sends HTTP request to
+                    <code>http://localhost:8000/api/volatility</code></div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content"><strong>Backend</strong> processes request, queries database</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content"><strong>Backend</strong> returns JSON response</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div class="flow-content"><strong>Frontend</strong> parses JSON into JavaScript array/object</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>What is axios?</h2>
+            <p><strong>axios</strong> is a popular library for making HTTP requests. It's cleaner than the built-in
+                <code>fetch</code> API.</p>
+
+            <div class="code-block">
+                <span class="comment"># Install axios</span>
+                npm install axios
+            </div>
+
+            <h3>axios vs fetch</h3>
+            <table class="data-table">
+                <tr>
+                    <th>Feature</th>
+                    <th>axios</th>
+                    <th>fetch</th>
+                </tr>
+                <tr>
+                    <td>Automatic JSON parsing</td>
+                    <td>✅ Yes</td>
+                    <td>❌ Manual <code>.json()</code></td>
+                </tr>
+                <tr>
+                    <td>Error handling</td>
+                    <td>✅ Throws on HTTP errors</td>
+                    <td>❌ Must check <code>response.ok</code></td>
+                </tr>
+                <tr>
+                    <td>Request cancellation</td>
+                    <td>✅ Built-in</td>
+                    <td>❌ Complex</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Making a GET Request</h2>
+            <p>Here's how to fetch data with axios:</p>
+
+            <div class="code-block">
+                <span class="keyword">import</span> axios <span class="keyword">from</span> <span
+                    class="string">'axios'</span>;
+
+                <span class="comment">// Simple GET request</span>
+                <span class="keyword">const</span> response = <span class="keyword">await</span> axios.get(<span
+                    class="string">'http://localhost:8000/api/volatility'</span>);
+
+                <span class="comment">// The data is in response.data (already parsed!)</span>
+                console.log(response.data);
+                <span class="comment">// [{ crop_name: "soyabean", volatility_cv: 85.3 }, ...]</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>async/await Explained</h2>
+            <p>API calls take time. JavaScript uses <code>async/await</code> to handle this asynchronously.</p>
+
+            <div class="code-block">
+                <span class="comment">// Without async/await (callback hell)</span>
+                axios.get(url).then(response => {
+                <span class="comment">// Do something with response</span>
+                }).catch(error => {
+                <span class="comment">// Handle error</span>
+                });
+
+                <span class="comment">// With async/await (cleaner!)</span>
+                <span class="keyword">const</span> fetchData = <span class="keyword">async</span> () => {
+                <span class="keyword">try</span> {
+                <span class="keyword">const</span> response = <span class="keyword">await</span> axios.get(url); <span
+                    class="comment">// Wait here</span>
+                <span class="comment">// Continue after response arrives</span>
+                } <span class="keyword">catch</span> (error) {
+                <span class="comment">// Handle error</span>
+                }
+                };
+            </div>
+
+            <div class="info-box note">
+                <div class="info-box-title">📖 async/await Rules</div>
+                <ul>
+                    <li><code>await</code> can only be used inside an <code>async</code> function</li>
+                    <li><code>await</code> pauses execution until the promise resolves</li>
+                    <li>Use <code>try/catch</code> for error handling</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Complete Pattern: Fetch in useEffect</h2>
+            <p>Here's the full pattern we use in every page component:</p>
+
+            <div class="code-block">
+                <span class="keyword">import</span> React, { useState, useEffect } <span class="keyword">from</span>
+                <span class="string">'react'</span>;
+                <span class="keyword">import</span> axios <span class="keyword">from</span> <span
+                    class="string">'axios'</span>;
+
+                <span class="keyword">function</span> <span class="function">VolatilityPage</span>() {
+                <span class="comment">// State for data and loading</span>
+                <span class="keyword">const</span> [data, setData] = useState([]);
+                <span class="keyword">const</span> [loading, setLoading] = useState(<span class="keyword">true</span>);
+
+                useEffect(() => {
+                <span class="comment">// Define async function inside useEffect</span>
+                <span class="keyword">const</span> fetchData = <span class="keyword">async</span> () => {
+                <span class="keyword">try</span> {
+                <span class="comment">// Make the API call</span>
+                <span class="keyword">const</span> response = <span class="keyword">await</span> axios.get(
+                <span class="string">'http://localhost:8000/api/volatility'</span>
+                );
+
+                <span class="comment">// Store the data in state</span>
+                setData(response.data);
+
+                } <span class="keyword">catch</span> (error) {
+                console.error(<span class="string">"Failed to fetch:"</span>, error);
+                } <span class="keyword">finally</span> {
+                <span class="comment">// Always hide loading spinner</span>
+                setLoading(<span class="keyword">false</span>);
+                }
+                };
+
+                <span class="comment">// Call the function</span>
+                fetchData();
+                }, []); <span class="comment">// Empty array = run once on mount</span>
+
+                <span class="comment">// Conditional rendering based on state</span>
+                <span class="keyword">if</span> (loading) {
+                <span class="keyword">return</span> <span class="string">&lt;Spinner /&gt;</span>;
+                }
+
+                <span class="keyword">return</span> (
+                <span class="string">&lt;ChartContainer title="Volatility"&gt;</span>
+                <span class="string">&lt;Plot data={data} /&gt;</span>
+                <span class="string">&lt;/ChartContainer&gt;</span>
+                );
+                }
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Why Define Function Inside useEffect?</h2>
+            <p>You might wonder why we define <code>fetchData</code> inside useEffect:</p>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ useEffect Cannot Be Async Directly</div>
+                <p>useEffect's callback function cannot be async. So we define an async function inside and call it
+                    immediately:</p>
+                <div class="code-block">
+                    <span class="comment">// ❌ This is WRONG</span>
+                    useEffect(<span class="keyword">async</span> () => {
+                    <span class="keyword">await</span> axios.get(...);
+                    }, []);
+
+                    <span class="comment">// ✅ This is CORRECT</span>
+                    useEffect(() => {
+                    <span class="keyword">const</span> fetchData = <span class="keyword">async</span> () => { ... };
+                    fetchData();
+                    }, []);
+                </div>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="frontend-03-state.html" class="prev-page">← State & Effects</a>
+            <a href="frontend-05-routing.html" class="next-page">Routing →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

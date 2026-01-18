@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Responses | Backend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Backend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="backend-index.html">🏠 Backend Intro</a></li>
+            <li class="nav-item"><a href="backend-01-fastapi.html">🚀 FastAPI Basics</a></li>
+            <li class="nav-item"><a href="backend-02-routes.html">🛤️ Routes & Endpoints</a></li>
+            <li class="nav-item"><a href="backend-03-database.html">🔌 Database Connection</a></li>
+            <li class="nav-item"><a href="backend-04-queries.html">📝 SQL Queries</a></li>
+            <li class="nav-item active"><a href="backend-05-json.html">📦 JSON Responses</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📦 JSON Responses</h1>
+            <p class="subtitle">Transform database rows into frontend-ready JSON</p>
+        </header>
+
+        <section class="section">
+            <h2>The Problem</h2>
+            <p>By default, psycopg2 returns rows as tuples:</p>
+            <div class="code-block">
+                cur.execute(<span class="string">"SELECT id, name FROM crops"</span>)
+                rows = cur.fetchall()
+
+                <span class="comment"># Returns tuples - no column names!</span>
+                <span class="comment"># [(1, 'rice'), (2, 'wheat'), (3, 'cotton')]</span>
+            </div>
+            <p>The frontend needs named JSON fields, not position-based tuples.</p>
+        </section>
+
+        <section class="section">
+            <h2>Solution: RealDictCursor</h2>
+            <p>Use <code>RealDictCursor</code> to get dictionary results:</p>
+            <div class="code-block">
+                <span class="keyword">from</span> psycopg2.extras <span class="keyword">import</span> RealDictCursor
+
+                <span class="comment"># Pass cursor_factory to get dicts</span>
+                cur = conn.cursor(cursor_factory=RealDictCursor)
+
+                cur.execute(<span class="string">"SELECT id, name FROM crops"</span>)
+                rows = cur.fetchall()
+
+                <span class="comment"># Now returns dicts with column names!</span>
+                <span class="comment"># [</span>
+                <span class="comment"># {'id': 1, 'name': 'rice'},</span>
+                <span class="comment"># {'id': 2, 'name': 'wheat'},</span>
+                <span class="comment"># {'id': 3, 'name': 'cotton'}</span>
+                <span class="comment"># ]</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>FastAPI Auto-Serialization</h2>
+            <p>FastAPI automatically converts Python dicts/lists to JSON:</p>
+            <div class="code-block">
+                @app.get(<span class="string">"/api/crops"</span>)
+                <span class="keyword">def</span> <span class="function">get_crops</span>():
+                <span class="comment"># Return Python list of dicts</span>
+                <span class="keyword">return</span> [
+                {<span class="string">"id"</span>: <span class="number">1</span>, <span class="string">"name"</span>:
+                <span class="string">"rice"</span>},
+                {<span class="string">"id"</span>: <span class="number">2</span>, <span class="string">"name"</span>:
+                <span class="string">"wheat"</span>}
+                ]
+
+                <span class="comment"># FastAPI sends this JSON to the client:</span>
+                <span class="comment"># [{"id": 1, "name": "rice"}, {"id": 2, "name": "wheat"}]</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Data Transformation</h2>
+            <p>Sometimes you need to reshape data for the frontend. Example from our dominance endpoint:</p>
+            <div class="code-block">
+                <span class="comment"># Raw query returns rows like:</span>
+                <span class="comment"># [</span>
+                <span class="comment"># {'year': 1966, 'crop_name': 'rice', 'dominance_pct': 45.2},</span>
+                <span class="comment"># {'year': 1966, 'crop_name': 'wheat', 'dominance_pct': 32.1},</span>
+                <span class="comment"># {'year': 1967, 'crop_name': 'rice', 'dominance_pct': 44.8},</span>
+                <span class="comment"># ]</span>
+
+                <span class="comment"># Frontend expects grouped format:</span>
+                <span class="comment"># [</span>
+                <span class="comment"># {'year': 1966, 'rice': 45.2, 'wheat': 32.1},</span>
+                <span class="comment"># {'year': 1967, 'rice': 44.8, 'wheat': 31.5},</span>
+                <span class="comment"># ]</span>
+
+                <span class="comment"># Transformation code:</span>
+                data = {}
+                <span class="keyword">for</span> row <span class="keyword">in</span> rows:
+                year = row[<span class="string">'year'</span>]
+                <span class="keyword">if</span> year <span class="keyword">not in</span> data:
+                data[year] = {<span class="string">'year'</span>: year}
+                data[year][row[<span class="string">'crop_name'</span>]] = row[<span
+                    class="string">'dominance_pct'</span>]
+
+                <span class="keyword">return</span> list(data.values())
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Complete Endpoint Flow</h2>
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content">Frontend calls <code>GET /api/volatility</code></div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content">FastAPI routes to <code>get_volatility()</code> function</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content">Function opens database connection</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div class="flow-content">Executes SQL query with RealDictCursor</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">5</div>
+                <div class="flow-content">Gets list of dicts:
+                    <code>[{'crop_name': 'soyabean', 'volatility_cv': 85.3}, ...]</code></div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">6</div>
+                <div class="flow-content">Returns list → FastAPI converts to JSON</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">7</div>
+                <div class="flow-content">Frontend receives JSON, passes to Plotly for charting</div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>🎉 Backend Path Complete!</h2>
+            <p>You now understand how our FastAPI backend works. Take the quiz to test your knowledge!</p>
+            <a href="backend-quiz.html" class="cta-button">Take the Quiz →</a>
+        </section>
+
+        <nav class="page-nav">
+            <a href="backend-04-queries.html" class="prev-page">← SQL Queries</a>
+            <a href="backend-quiz.html" class="next-page">Quiz →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

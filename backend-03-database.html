@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Connection | Backend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Backend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="backend-index.html">🏠 Backend Intro</a></li>
+            <li class="nav-item"><a href="backend-01-fastapi.html">🚀 FastAPI Basics</a></li>
+            <li class="nav-item"><a href="backend-02-routes.html">🛤️ Routes & Endpoints</a></li>
+            <li class="nav-item active"><a href="backend-03-database.html">🔌 Database Connection</a></li>
+            <li class="nav-item"><a href="backend-04-queries.html">📝 SQL Queries</a></li>
+            <li class="nav-item"><a href="backend-05-json.html">📦 JSON Responses</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🔌 Database Connection</h1>
+            <p class="subtitle">Connect Python to PostgreSQL using psycopg2</p>
+        </header>
+
+        <section class="section">
+            <h2>What is psycopg2?</h2>
+            <p><strong>psycopg2</strong> is the most popular PostgreSQL adapter for Python. It allows your Python code
+                to:</p>
+            <ul>
+                <li>Connect to a PostgreSQL database</li>
+                <li>Execute SQL queries</li>
+                <li>Fetch results back into Python</li>
+            </ul>
+            <div class="code-block">
+                pip install psycopg2-binary
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>The Connection Function</h2>
+            <p>Here's our project's database connection code:</p>
+            <div class="code-block">
+                <span class="keyword">import</span> psycopg2
+
+                <span class="keyword">def</span> <span class="function">get_db_connection</span>():
+                <span class="string">"""Creates a connection to PostgreSQL database."""</span>
+
+                conn = psycopg2.connect(
+                dbname=<span class="string">"crop_analytics"</span>, <span class="comment"># Database name</span>
+                user=<span class="string">"mint"</span>, <span class="comment"># PostgreSQL user</span>
+                password=<span class="string">"mint"</span>, <span class="comment"># User password</span>
+                host=<span class="string">"localhost"</span> <span class="comment"># Server location</span>
+                )
+
+                <span class="keyword">return</span> conn
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Connection Parameters</h2>
+            <table class="data-table">
+                <tr>
+                    <th>Parameter</th>
+                    <th>Our Value</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><code>dbname</code></td>
+                    <td>crop_analytics</td>
+                    <td>Name of the database</td>
+                </tr>
+                <tr>
+                    <td><code>user</code></td>
+                    <td>mint</td>
+                    <td>PostgreSQL username</td>
+                </tr>
+                <tr>
+                    <td><code>password</code></td>
+                    <td>mint</td>
+                    <td>User's password</td>
+                </tr>
+                <tr>
+                    <td><code>host</code></td>
+                    <td>localhost</td>
+                    <td>Database server (local machine)</td>
+                </tr>
+                <tr>
+                    <td><code>port</code></td>
+                    <td>5432 (default)</td>
+                    <td>PostgreSQL default port</td>
+                </tr>
+            </table>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ Security Note</div>
+                <p>In production, never hardcode passwords! Use environment variables instead:</p>
+                <div class="code-block">
+                    <span class="keyword">import</span> os
+                    password = os.environ.get(<span class="string">"DB_PASSWORD"</span>)
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Cursor Objects</h2>
+            <p>A <strong>cursor</strong> is how you execute queries and fetch results:</p>
+            <div class="code-block">
+                conn = get_db_connection() <span class="comment"># Get connection</span>
+                cur = conn.cursor() <span class="comment"># Create cursor</span>
+
+                cur.execute(<span class="string">"SELECT * FROM states"</span>) <span class="comment"># Run SQL</span>
+                rows = cur.fetchall() <span class="comment"># Get results</span>
+
+                cur.close() <span class="comment"># Close cursor</span>
+                conn.close() <span class="comment"># Close connection</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>The try/finally Pattern</h2>
+            <p>Always close connections to avoid resource leaks:</p>
+            <div class="code-block">
+                <span class="keyword">def</span> <span class="function">get_volatility</span>():
+                conn = get_db_connection()
+                cur = conn.cursor()
+
+                <span class="keyword">try</span>:
+                cur.execute(query)
+                rows = cur.fetchall()
+                <span class="keyword">return</span> rows
+
+                <span class="keyword">finally</span>:
+                <span class="comment"># This ALWAYS runs, even if there's an error</span>
+                cur.close()
+                conn.close()
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="backend-02-routes.html" class="prev-page">← Routes & Endpoints</a>
+            <a href="backend-04-queries.html" class="next-page">SQL Queries →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

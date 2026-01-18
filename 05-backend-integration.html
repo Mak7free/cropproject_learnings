@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 5: Backend & Database | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Learning Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">🏠 Introduction</a></li>
+            <li class="nav-item"><a href="01-csv-to-database.html">📊 CSV to Database</a></li>
+            <li class="nav-item"><a href="02-database-structures.html">🗄️ Database Structures</a></li>
+            <li class="nav-item"><a href="03-table-rules.html">📐 Table Design Rules</a></li>
+            <li class="nav-item"><a href="04-database-visualization.html">🎨 DB Visualization</a></li>
+            <li class="nav-item active"><a href="05-backend-integration.html">⚙️ Backend & DB</a></li>
+        </ul>
+        <div class="progress-section">
+            <div class="progress-label">Your Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%"></div>
+            </div>
+            <div class="progress-text">5 / 5 Modules ✓</div>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>⚙️ Backend & Database Integration</h1>
+            <p class="subtitle">How Python/FastAPI connects to PostgreSQL and serves data to the frontend</p>
+        </header>
+
+        <section class="section">
+            <h2>The Backend's Job</h2>
+            <p>The backend sits between the frontend and database. It:</p>
+            <ul>
+                <li>Receives HTTP requests from the frontend</li>
+                <li>Connects to PostgreSQL and runs SQL queries</li>
+                <li>Transforms results into JSON</li>
+                <li>Sends JSON responses back to the frontend</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Step 1: Database Connection</h2>
+            <p>We use <code>psycopg2</code> to connect Python to PostgreSQL:</p>
+            <div class="code-block">
+                <span class="keyword">import</span> psycopg2
+
+                <span class="keyword">def</span> <span class="function">get_db_connection</span>():
+                conn = psycopg2.connect(
+                dbname=<span class="string">"crop_analytics"</span>,
+                user=<span class="string">"mint"</span>,
+                password=<span class="string">"mint"</span>,
+                host=<span class="string">"localhost"</span>
+                )
+                <span class="keyword">return</span> conn
+            </div>
+            <div class="info-box note">
+                <div class="info-box-title">💡 Connection Pooling</div>
+                <p>In production, you'd use connection pooling to reuse connections instead of opening a new one for
+                    each request.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Step 2: Define API Endpoints</h2>
+            <p>FastAPI uses decorators to define URL routes:</p>
+            <div class="code-block">
+                <span class="keyword">from</span> fastapi <span class="keyword">import</span> FastAPI
+
+                app = FastAPI()
+
+                <span class="comment"># This function handles GET requests to /api/volatility</span>
+                @app.get(<span class="string">"/api/volatility"</span>)
+                <span class="keyword">def</span> <span class="function">get_volatility</span>():
+                conn = get_db_connection()
+                cur = conn.cursor()
+                <span class="comment"># ... execute query ...</span>
+                <span class="keyword">return</span> results
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Step 3: Execute SQL Queries</h2>
+            <p>Here's a real query from our project that calculates crop volatility:</p>
+            <div class="code-block">
+                query = <span class="string">"""
+                    SELECT
+                    c.name as crop_name,
+                    (STDDEV(cs.yield_kg_ha) / NULLIF(AVG(cs.yield_kg_ha), 0)) * 100
+                    as volatility_cv
+                    FROM crop_statistics cs
+                    JOIN crops c ON cs.crop_id = c.id
+                    GROUP BY c.name
+                    ORDER BY volatility_cv DESC;
+                    """</span>
+
+                cur.execute(query)
+                rows = cur.fetchall()
+            </div>
+            <p><strong>What this does:</strong></p>
+            <ul>
+                <li>JOINs crop_statistics with crops table</li>
+                <li>Calculates standard deviation / mean (coefficient of variation)</li>
+                <li>Groups by crop name</li>
+                <li>Orders by volatility (most volatile first)</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Step 4: Return JSON Response</h2>
+            <p>FastAPI automatically converts Python dicts/lists to JSON:</p>
+            <div class="code-block">
+                <span class="comment"># The query returns: [("soyabean", 85.3), ("cotton", 72.1), ...]</span>
+
+                <span class="comment"># We transform it to a list of dicts:</span>
+                result = [
+                {<span class="string">"crop_name"</span>: <span class="string">"soyabean"</span>, <span
+                    class="string">"volatility_cv"</span>: <span class="number">85.3</span>},
+                {<span class="string">"crop_name"</span>: <span class="string">"cotton"</span>, <span
+                    class="string">"volatility_cv"</span>: <span class="number">72.1</span>},
+                ...
+                ]
+
+                <span class="keyword">return</span> result
+                <span class="comment"># FastAPI sends this as JSON to the frontend!</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Complete Request Flow</h2>
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content"><strong>Frontend</strong>: User clicks "Volatility" page</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content"><strong>Frontend</strong>: axios.get("http://localhost:8000/api/volatility")
+                </div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content"><strong>Backend</strong>: FastAPI receives request, calls get_volatility()
+                </div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">4</div>
+                <div class="flow-content"><strong>Backend</strong>: Opens PostgreSQL connection</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">5</div>
+                <div class="flow-content"><strong>Database</strong>: Executes SQL, returns 8 rows</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">6</div>
+                <div class="flow-content"><strong>Backend</strong>: Converts to JSON, sends response</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">7</div>
+                <div class="flow-content"><strong>Frontend</strong>: Receives JSON, updates React state</div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-number">8</div>
+                <div class="flow-content"><strong>Frontend</strong>: Plotly.js renders the bar chart</div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Watching the Logs</h2>
+            <p>Our backend has detailed logging. When you make a request, you'll see:</p>
+            <div class="code-block" style="background: #1a1a24;">
+                21:32:15 | INFO | 📥 GET /api/volatility - Fetching yield volatility data
+                21:32:15 | INFO | 📡 Connecting to PostgreSQL database...
+                21:32:15 | INFO | ✅ Database connection successful
+                21:32:15 | INFO | 🔍 Executing SQL query...
+                21:32:15 | INFO | 📤 Returning 8 volatility records
+                21:32:15 | INFO | 🔌 Database connection closed
+            </div>
+        </section>
+
+        <section class="cta-section"
+            style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));">
+            <h2>🎉 Congratulations!</h2>
+            <p>You've completed all 5 modules. You now understand how data flows from CSV files through a database to a
+                beautiful web dashboard.</p>
+            <a href="index.html" class="cta-button">← Back to Home</a>
+        </section>
+
+        <nav class="page-nav">
+            <a href="04-database-visualization.html" class="prev-page">← DB Visualization</a>
+            <a href="index.html" class="next-page">Home →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

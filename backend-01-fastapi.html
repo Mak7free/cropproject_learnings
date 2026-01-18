@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI Basics | Backend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Backend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="backend-index.html">🏠 Backend Intro</a></li>
+            <li class="nav-item active"><a href="backend-01-fastapi.html">🚀 FastAPI Basics</a></li>
+            <li class="nav-item"><a href="backend-02-routes.html">🛤️ Routes & Endpoints</a></li>
+            <li class="nav-item"><a href="backend-03-database.html">🔌 Database Connection</a></li>
+            <li class="nav-item"><a href="backend-04-queries.html">📝 SQL Queries</a></li>
+            <li class="nav-item"><a href="backend-05-json.html">📦 JSON Responses</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🚀 FastAPI Basics</h1>
+            <p class="subtitle">Introduction to FastAPI — the modern, fast Python web framework</p>
+        </header>
+
+        <section class="section">
+            <h2>What is FastAPI?</h2>
+            <p>FastAPI is a modern Python web framework for building APIs. It's:</p>
+            <ul>
+                <li><strong>Fast</strong> — One of the fastest Python frameworks available</li>
+                <li><strong>Easy</strong> — Minimal code to get started</li>
+                <li><strong>Modern</strong> — Uses Python type hints for validation</li>
+                <li><strong>Auto-documented</strong> — Generates interactive API docs automatically</li>
+            </ul>
+
+            <div class="info-box tip">
+                <div class="info-box-title">💡 Why We Chose FastAPI</div>
+                <p>For our Crop Analytics project, FastAPI is perfect because it handles JSON serialization
+                    automatically and works seamlessly with PostgreSQL via psycopg2.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Project Structure</h2>
+            <p>Our backend lives in a single file for simplicity:</p>
+            <div class="code-block">
+                CropProject/
+                ├── backend/
+                │ └── main.py <span class="comment"># ← All our API code lives here</span>
+                ├── .venv/ <span class="comment"># Python virtual environment</span>
+                └── ...
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Installing Dependencies</h2>
+            <p>FastAPI needs two packages: the framework and a server to run it.</p>
+            <div class="code-block">
+                <span class="comment"># Create virtual environment</span>
+                python3 -m venv .venv
+                source .venv/bin/activate
+
+                <span class="comment"># Install FastAPI and Uvicorn (the server)</span>
+                pip install fastapi uvicorn
+
+                <span class="comment"># Install database driver</span>
+                pip install psycopg2-binary
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Your First FastAPI App</h2>
+            <p>The minimal FastAPI application:</p>
+            <div class="code-block">
+                <span class="comment"># backend/main.py</span>
+                <span class="keyword">from</span> fastapi <span class="keyword">import</span> FastAPI
+
+                <span class="comment"># Create the app instance</span>
+                app = FastAPI()
+
+                <span class="comment"># Define a route</span>
+                @app.get(<span class="string">"/"</span>)
+                <span class="keyword">def</span> <span class="function">read_root</span>():
+                <span class="keyword">return</span> {<span class="string">"message"</span>: <span class="string">"Hello,
+                    World!"</span>}
+            </div>
+
+            <p><strong>What's happening:</strong></p>
+            <ol>
+                <li><code>FastAPI()</code> creates your application instance</li>
+                <li><code>@app.get("/")</code> is a decorator that says "when someone visits /, run this function"</li>
+                <li>The function returns a Python dict, which FastAPI auto-converts to JSON</li>
+            </ol>
+        </section>
+
+        <section class="section">
+            <h2>Running the Server</h2>
+            <p>Use Uvicorn to run your FastAPI app:</p>
+            <div class="code-block">
+                <span class="comment"># From the project root</span>
+                uvicorn backend.main:app --reload --port 8000
+
+                <span class="comment"># What this means:</span>
+                <span class="comment"># backend.main → Look in backend/main.py</span>
+                <span class="comment"># :app → Use the 'app' variable</span>
+                <span class="comment"># --reload → Auto-restart on code changes</span>
+                <span class="comment"># --port 8000 → Run on port 8000</span>
+            </div>
+
+            <p>You'll see output like:</p>
+            <div class="code-block" style="background: #1a1a24;">
+                INFO: Uvicorn running on http://127.0.0.1:8000
+                INFO: Started reloader process
+                INFO: Application startup complete.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Testing Your API</h2>
+            <p>Visit <code>http://localhost:8000</code> in your browser or use curl:</p>
+            <div class="code-block">
+                $ curl http://localhost:8000/
+                {<span class="string">"message"</span>: <span class="string">"Hello, World!"</span>}
+            </div>
+
+            <div class="info-box note">
+                <div class="info-box-title">📖 Auto-Generated Docs</div>
+                <p>FastAPI creates interactive documentation automatically! Visit:</p>
+                <ul>
+                    <li><code>http://localhost:8000/docs</code> — Swagger UI</li>
+                    <li><code>http://localhost:8000/redoc</code> — ReDoc</li>
+                </ul>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="backend-index.html" class="prev-page">← Introduction</a>
+            <a href="backend-02-routes.html" class="next-page">Routes & Endpoints →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

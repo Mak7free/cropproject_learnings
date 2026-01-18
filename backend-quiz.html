@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Quiz | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .quiz-container {
+            max-width: 700px;
+        }
+
+        .question-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .question-number {
+            color: var(--accent-cyan);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results {
+            text-align: center;
+            padding: 40px;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 64px;
+            font-weight: 800;
+        }
+
+        .score.great {
+            color: var(--accent-green);
+        }
+
+        .score.good {
+            color: var(--accent-orange);
+        }
+
+        .score.retry {
+            color: var(--accent-rose);
+        }
+
+        .explanation {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Backend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="backend-index.html">🏠 Backend Intro</a></li>
+            <li class="nav-item"><a href="backend-01-fastapi.html">🚀 FastAPI Basics</a></li>
+            <li class="nav-item"><a href="backend-02-routes.html">🛤️ Routes & Endpoints</a></li>
+            <li class="nav-item"><a href="backend-03-database.html">🔌 Database Connection</a></li>
+            <li class="nav-item"><a href="backend-04-queries.html">📝 SQL Queries</a></li>
+            <li class="nav-item"><a href="backend-05-json.html">📦 JSON Responses</a></li>
+            <li class="nav-item active"><a href="backend-quiz.html">📝 Quiz</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📝 Backend Knowledge Quiz</h1>
+            <p class="subtitle">Test your understanding of FastAPI and backend concepts</p>
+        </header>
+
+        <div class="quiz-container" id="quiz">
+            <div class="question-card" data-correct="b">
+                <div class="question-number">Question 1 of 5</div>
+                <div class="question-text">What server does FastAPI use to run?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> Apache</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Uvicorn</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> Nginx</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> Gunicorn</div>
+                </div>
+                <div class="explanation">✅ Uvicorn is an ASGI server designed for async Python frameworks like FastAPI.
+                </div>
+            </div>
+
+            <div class="question-card" data-correct="c">
+                <div class="question-number">Question 2 of 5</div>
+                <div class="question-text">Which Python library connects to PostgreSQL in our project?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> SQLAlchemy</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> PyMySQL</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> psycopg2</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> sqlite3</div>
+                </div>
+                <div class="explanation">✅ psycopg2 is the most popular PostgreSQL adapter for Python.</div>
+            </div>
+
+            <div class="question-card" data-correct="a">
+                <div class="question-number">Question 3 of 5</div>
+                <div class="question-text">What does @app.get("/api/data") do?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> Maps GET requests on
+                        /api/data to a function</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Creates a database table
+                    </div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> Downloads data from an API
+                    </div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> Validates JSON input</div>
+                </div>
+                <div class="explanation">✅ Route decorators map URL paths to handler functions.</div>
+            </div>
+
+            <div class="question-card" data-correct="d">
+                <div class="question-number">Question 4 of 5</div>
+                <div class="question-text">Why use RealDictCursor instead of the default cursor?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> It's faster</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> It prevents SQL injection
+                    </div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> It enables transactions
+                    </div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> It returns rows as dicts
+                        with column names</div>
+                </div>
+                <div class="explanation">✅ RealDictCursor returns dictionaries instead of tuples, making JSON
+                    serialization easier.</div>
+            </div>
+
+            <div class="question-card" data-correct="b">
+                <div class="question-number">Question 5 of 5</div>
+                <div class="question-text">What HTTP method is used to read data (not modify it)?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> POST</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> GET</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> PUT</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> DELETE</div>
+                </div>
+                <div class="explanation">✅ GET is the standard method for reading/fetching data without side effects.
+                </div>
+            </div>
+
+            <button class="submit-btn" onclick="submitQuiz()">Submit Answers</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="score" id="score">0/5</div>
+            <p id="message"></p>
+            <div style="margin-top: 24px;">
+                <a href="backend-index.html" class="cta-button">Back to Backend Path</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function submitQuiz() {
+            let correct = 0;
+            document.querySelectorAll('.question-card').forEach(card => {
+                const correctAnswer = card.dataset.correct;
+                const selected = card.querySelector('.option.selected');
+                const explanation = card.querySelector('.explanation');
+                if (selected) {
+                    if (selected.dataset.value === correctAnswer) {
+                        correct++;
+                        selected.classList.add('correct');
+                    } else {
+                        selected.classList.add('incorrect');
+                        card.querySelector(`[data-value="${correctAnswer}"]`).classList.add('correct');
+                    }
+                }
+                explanation.classList.add('show');
+            });
+            const scoreEl = document.getElementById('score');
+            const messageEl = document.getElementById('message');
+            scoreEl.textContent = `${correct}/5`;
+            if (correct >= 4) { scoreEl.classList.add('great'); messageEl.textContent = '🎉 Excellent!'; }
+            else if (correct >= 2) { scoreEl.classList.add('good'); messageEl.textContent = '👍 Good job!'; }
+            else { scoreEl.classList.add('retry'); messageEl.textContent = '📚 Review the modules!'; }
+            document.getElementById('results').classList.add('show');
+            document.querySelector('.submit-btn').disabled = true;
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: CSV to Database | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Learning Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">🏠 Introduction</a></li>
+            <li class="nav-item active"><a href="01-csv-to-database.html">📊 CSV to Database</a></li>
+            <li class="nav-item"><a href="02-database-structures.html">🗄️ Database Structures</a></li>
+            <li class="nav-item"><a href="03-table-rules.html">📐 Table Design Rules</a></li>
+            <li class="nav-item"><a href="04-database-visualization.html">🎨 DB Visualization</a></li>
+            <li class="nav-item"><a href="05-backend-integration.html">⚙️ Backend & DB</a></li>
+        </ul>
+        <div class="progress-section">
+            <div class="progress-label">Your Progress</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%"></div>
+            </div>
+            <div class="progress-text">1 / 5 Modules</div>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📊 CSV to Database</h1>
+            <p class="subtitle">Learn how raw Excel/CSV data transforms into a structured, queryable database</p>
+        </header>
+
+        <section class="section">
+            <h2>The Problem: Messy Spreadsheets</h2>
+            <p>Our project started with a CSV file called <code>area_production_yield_data_clean.csv</code>. Here's what
+                raw CSV data looks like:</p>
+
+            <div class="code-block">
+                <span class="comment"># Raw CSV file - First few columns</span>
+                state_name,dist_name,year,rice_area_(1000_ha),rice_production_(1000_tons),rice_yield_(kg_per_ha),wheat_area...
+                chhattisgarh,durg,1966,0.0,0.0,0.0,0.0,...
+                chhattisgarh,durg,1967,76.0,41.0,543.0,0.0,...
+                madhya pradesh,indore,1966,0.0,0.0,0.0,28.0,...
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ Problems with CSV Format</div>
+                <ul>
+                    <li><strong>Wide format:</strong> Each crop has 3 columns (area, production, yield) × 8 crops = 24+
+                        columns</li>
+                    <li><strong>Redundancy:</strong> State name "chhattisgarh" repeated hundreds of times</li>
+                    <li><strong>No relationships:</strong> Can't easily query "all districts in a state"</li>
+                    <li><strong>Hard to extend:</strong> Adding a new crop means adding 3 new columns</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>The Solution: Normalization</h2>
+            <p><strong>Normalization</strong> is the process of reorganizing data to reduce redundancy. Instead of one
+                giant table, we split data into related tables.</p>
+
+            <h3>Before: One Wide Table (Denormalized)</h3>
+            <table class="data-table">
+                <tr>
+                    <th>state_name</th>
+                    <th>dist_name</th>
+                    <th>year</th>
+                    <th>rice_area</th>
+                    <th>rice_prod</th>
+                    <th>wheat_area</th>
+                    <th>...</th>
+                </tr>
+                <tr>
+                    <td>chhattisgarh</td>
+                    <td>durg</td>
+                    <td>1966</td>
+                    <td>0.0</td>
+                    <td>0.0</td>
+                    <td>0.0</td>
+                    <td>...</td>
+                </tr>
+                <tr>
+                    <td>chhattisgarh</td>
+                    <td>durg</td>
+                    <td>1967</td>
+                    <td>76.0</td>
+                    <td>41.0</td>
+                    <td>0.0</td>
+                    <td>...</td>
+                </tr>
+            </table>
+
+            <h3>After: Multiple Related Tables (Normalized)</h3>
+            <div class="db-diagram">
+                <div class="db-table-visual">
+                    <div class="db-table-header">
+                        <span class="icon">📍</span> states
+                    </div>
+                    <div class="db-table-columns">
+                        <div class="db-column">
+                            <span class="db-column-name">id</span>
+                            <span class="db-column-type">SERIAL</span>
+                            <span class="db-column-key pk">PK</span>
+                        </div>
+                        <div class="db-column">
+                            <span class="db-column-name">name</span>
+                            <span class="db-column-type">VARCHAR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="db-table-visual">
+                    <div class="db-table-header">
+                        <span class="icon">🌾</span> crops
+                    </div>
+                    <div class="db-table-columns">
+                        <div class="db-column">
+                            <span class="db-column-name">id</span>
+                            <span class="db-column-type">SERIAL</span>
+                            <span class="db-column-key pk">PK</span>
+                        </div>
+                        <div class="db-column">
+                            <span class="db-column-name">name</span>
+                            <span class="db-column-type">VARCHAR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="db-table-visual">
+                    <div class="db-table-header">
+                        <span class="icon">📊</span> crop_statistics
+                    </div>
+                    <div class="db-table-columns">
+                        <div class="db-column">
+                            <span class="db-column-name">district_id</span>
+                            <span class="db-column-type">INTEGER</span>
+                            <span class="db-column-key fk">FK</span>
+                        </div>
+                        <div class="db-column">
+                            <span class="db-column-name">crop_id</span>
+                            <span class="db-column-type">INTEGER</span>
+                            <span class="db-column-key fk">FK</span>
+                        </div>
+                        <div class="db-column">
+                            <span class="db-column-name">year</span>
+                            <span class="db-column-type">INTEGER</span>
+                        </div>
+                        <div class="db-column">
+                            <span class="db-column-name">area</span>
+                            <span class="db-column-type">NUMERIC</span>
+                        </div>
+                        <div class="db-column">
+                            <span class="db-column-name">production</span>
+                            <span class="db-column-type">NUMERIC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box tip">
+                <div class="info-box-title">✅ Benefits of Normalization</div>
+                <ul>
+                    <li><strong>Less storage:</strong> "chhattisgarh" stored once, not 1000× times</li>
+                    <li><strong>Data integrity:</strong> Change state name in one place, updates everywhere</li>
+                    <li><strong>Flexible queries:</strong> JOIN tables to answer any question</li>
+                    <li><strong>Easy to extend:</strong> New crop = new row in crops table</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>The ETL Process</h2>
+            <p><strong>ETL</strong> stands for <strong>E</strong>xtract, <strong>T</strong>ransform,
+                <strong>L</strong>oad — the standard process for moving data from files to databases.</p>
+
+            <div class="flow-step">
+                <div class="flow-number">1</div>
+                <div class="flow-content">
+                    <strong>Extract</strong> — Read the CSV file using Python (pandas)
+                    <div class="code-block">
+                        <span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+                        df = pd.read_csv(<span class="string">'area_production_yield_data_clean.csv'</span>)
+                        <span class="comment"># Now df contains 16,146 rows of data</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-number">2</div>
+                <div class="flow-content">
+                    <strong>Transform</strong> — Reshape wide format to long format
+                    <div class="code-block">
+                        <span class="comment"># Original: rice_area, rice_prod, wheat_area, wheat_prod...</span>
+                        <span class="comment"># Transformed: crop_id, area, production (one row per crop per district
+                            per year)</span>
+
+                        <span class="comment"># Extract unique states → states table</span>
+                        states = df[<span class="string">'state_name'</span>].unique()
+
+                        <span class="comment"># Extract crop names from column names</span>
+                        crops = [<span class="string">'rice'</span>, <span class="string">'wheat'</span>, <span
+                            class="string">'groundnut'</span>, <span class="string">'sunflower'</span>, ...]
+                    </div>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-number">3</div>
+                <div class="flow-content">
+                    <strong>Load</strong> — Insert transformed data into PostgreSQL
+                    <div class="code-block">
+                        <span class="keyword">import</span> psycopg2
+
+                        conn = psycopg2.connect(dbname=<span class="string">"crop_analytics"</span>, user=<span
+                            class="string">"mint"</span>)
+                        cur = conn.cursor()
+
+                        <span class="comment"># Insert each state</span>
+                        cur.execute(<span class="string">"INSERT INTO states (name) VALUES (%s)"</span>, (state_name,))
+
+                        <span class="comment"># Insert statistics</span>
+                        cur.execute(<span class="string">"""
+                            INSERT INTO crop_statistics (district_id, crop_id, year, area)
+                            VALUES (%s, %s, %s, %s)
+                            """</span>, (dist_id, crop_id, year, area))
+
+                        conn.commit()
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Our Seed Script</h2>
+            <p>The complete ETL process lives in <code>scripts/seed_db.py</code>. Here's the high-level flow:</p>
+
+            <div class="code-block">
+                <span class="comment"># scripts/seed_db.py - Simplified overview</span>
+
+                <span class="comment"># 1. Connect to database</span>
+                conn = psycopg2.connect(dbname=<span class="string">"crop_analytics"</span>)
+
+                <span class="comment"># 2. Read CSV</span>
+                df = pd.read_csv(<span class="string">'area_production_yield_data_clean.csv'</span>)
+
+                <span class="comment"># 3. Populate states table (20 unique states)</span>
+                <span class="keyword">for</span> state <span class="keyword">in</span> df[<span
+                    class="string">'state_name'</span>].unique():
+                cur.execute(<span class="string">"INSERT INTO states ..."</span>)
+
+                <span class="comment"># 4. Populate districts table (311 unique districts)</span>
+                <span class="keyword">for</span> district <span class="keyword">in</span> df[[<span
+                    class="string">'state_name'</span>, <span class="string">'dist_name'</span>]].drop_duplicates():
+                cur.execute(<span class="string">"INSERT INTO districts ..."</span>)
+
+                <span class="comment"># 5. Populate crops table (8 crops)</span>
+                <span class="keyword">for</span> crop <span class="keyword">in</span> [<span
+                    class="string">'rice'</span>, <span class="string">'wheat'</span>, ...]:
+                cur.execute(<span class="string">"INSERT INTO crops ..."</span>)
+
+                <span class="comment"># 6. Populate statistics (87,697 records!)</span>
+                <span class="keyword">for</span> row <span class="keyword">in</span> df.iterrows():
+                <span class="keyword">for</span> crop <span class="keyword">in</span> crops:
+                cur.execute(<span class="string">"INSERT INTO crop_statistics ..."</span>)
+
+                conn.commit()
+                print(<span class="string">"✅ Seeding complete!"</span>)
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="index.html" class="prev-page">← Introduction</a>
+            <a href="02-database-structures.html" class="next-page">Database Structures →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

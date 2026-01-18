@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Quiz | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .quiz-container {
+            max-width: 700px;
+        }
+
+        .question-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .question-number {
+            color: var(--accent-cyan);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            border-color: var(--accent-blue);
+            background: var(--bg-hover);
+        }
+
+        .option.selected {
+            border-color: var(--accent-blue);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--accent-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--accent-rose);
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .results {
+            text-align: center;
+            padding: 40px;
+            background: var(--bg-surface);
+            border-radius: 16px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+        }
+
+        .score {
+            font-size: 64px;
+            font-weight: 800;
+        }
+
+        .score.great {
+            color: var(--accent-green);
+        }
+
+        .score.good {
+            color: var(--accent-orange);
+        }
+
+        .score.retry {
+            color: var(--accent-rose);
+        }
+
+        .explanation {
+            margin-top: 12px;
+            padding: 12px;
+            background: var(--bg-dark);
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Learning Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">🏠 Introduction</a></li>
+            <li class="nav-item"><a href="01-csv-to-database.html">📊 CSV to Database</a></li>
+            <li class="nav-item"><a href="02-database-structures.html">🗄️ Database Structures</a></li>
+            <li class="nav-item"><a href="03-table-rules.html">📐 Table Design Rules</a></li>
+            <li class="nav-item"><a href="04-database-visualization.html">🎨 DB Visualization</a></li>
+            <li class="nav-item"><a href="05-backend-integration.html">⚙️ Backend & DB</a></li>
+            <li class="nav-item active"><a href="06-quiz.html">📝 Quiz</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📝 Database Knowledge Quiz</h1>
+            <p class="subtitle">Test your understanding of database concepts from this learning path</p>
+        </header>
+
+        <div class="quiz-container" id="quiz">
+            <!-- Question 1 -->
+            <div class="question-card" data-correct="b">
+                <div class="question-number">Question 1 of 6</div>
+                <div class="question-text">What does "normalization" mean in database design?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> Making all column names
+                        lowercase</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Organizing data to reduce
+                        redundancy</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> Converting dates to a
+                        standard format</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> Encrypting sensitive data
+                    </div>
+                </div>
+                <div class="explanation">✅ Normalization restructures data into multiple related tables to eliminate
+                    redundancy and improve data integrity.</div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-card" data-correct="c">
+                <div class="question-number">Question 2 of 6</div>
+                <div class="question-text">What is a Foreign Key (FK)?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> A unique identifier for each
+                        row</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> An encrypted password field
+                    </div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> A reference to a primary key
+                        in another table</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> A column that can contain
+                        NULL values</div>
+                </div>
+                <div class="explanation">✅ A Foreign Key creates a relationship between tables by referencing another
+                    table's Primary Key.</div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-card" data-correct="a">
+                <div class="question-number">Question 3 of 6</div>
+                <div class="question-text">In our project, what type of relationship exists between states and
+                    districts?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> One-to-Many (1:N)</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Many-to-Many (N:M)</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> One-to-One (1:1)</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> No relationship</div>
+                </div>
+                <div class="explanation">✅ One state has many districts. This is a classic One-to-Many relationship.
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-card" data-correct="d">
+                <div class="question-number">Question 4 of 6</div>
+                <div class="question-text">What does ETL stand for?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> Edit, Test, Launch</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> Enter, Transfer, Log</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> Encode, Transmit, Load</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> Extract, Transform, Load
+                    </div>
+                </div>
+                <div class="explanation">✅ ETL is the process of Extracting data from sources, Transforming it, and
+                    Loading it into a database.</div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question-card" data-correct="b">
+                <div class="question-number">Question 5 of 6</div>
+                <div class="question-text">Which data type would you use for a decimal value like "150.75"?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> INTEGER</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> NUMERIC(10,2)</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> VARCHAR(255)</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> BOOLEAN</div>
+                </div>
+                <div class="explanation">✅ NUMERIC(10,2) stores decimal numbers with precision. The 2 specifies two
+                    decimal places.</div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question-card" data-correct="c">
+                <div class="question-number">Question 6 of 6</div>
+                <div class="question-text">What SQL keyword joins data from multiple tables?</div>
+                <div class="options">
+                    <div class="option" data-value="a"><span class="option-letter">A</span> MERGE</div>
+                    <div class="option" data-value="b"><span class="option-letter">B</span> COMBINE</div>
+                    <div class="option" data-value="c"><span class="option-letter">C</span> JOIN</div>
+                    <div class="option" data-value="d"><span class="option-letter">D</span> LINK</div>
+                </div>
+                <div class="explanation">✅ JOIN connects rows from two or more tables based on a related column (usually
+                    FK → PK).</div>
+            </div>
+
+            <button class="submit-btn" onclick="submitQuiz()">Submit Answers</button>
+        </div>
+
+        <div class="results" id="results">
+            <div class="score" id="score">0/6</div>
+            <p id="message"></p>
+            <div style="margin-top: 24px;">
+                <a href="index.html" class="cta-button">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        function submitQuiz() {
+            let correct = 0;
+            document.querySelectorAll('.question-card').forEach(card => {
+                const correctAnswer = card.dataset.correct;
+                const selected = card.querySelector('.option.selected');
+                const explanation = card.querySelector('.explanation');
+
+                if (selected) {
+                    if (selected.dataset.value === correctAnswer) {
+                        correct++;
+                        selected.classList.add('correct');
+                    } else {
+                        selected.classList.add('incorrect');
+                        card.querySelector(`[data-value="${correctAnswer}"]`).classList.add('correct');
+                    }
+                }
+                explanation.classList.add('show');
+            });
+
+            const scoreEl = document.getElementById('score');
+            const messageEl = document.getElementById('message');
+            scoreEl.textContent = `${correct}/6`;
+
+            if (correct >= 5) {
+                scoreEl.classList.add('great');
+                messageEl.textContent = '🎉 Excellent! You have a strong understanding of database concepts!';
+            } else if (correct >= 3) {
+                scoreEl.classList.add('good');
+                messageEl.textContent = '👍 Good job! Review the modules you missed and try again.';
+            } else {
+                scoreEl.classList.add('retry');
+                messageEl.textContent = '📚 Keep learning! Review the modules and retake the quiz.';
+            }
+
+            document.getElementById('results').classList.add('show');
+            document.querySelector('.submit-btn').disabled = true;
+        }
+    </script>
+</body>
+
+</html>

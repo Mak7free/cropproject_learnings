@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Queries | Backend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Backend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="backend-index.html">🏠 Backend Intro</a></li>
+            <li class="nav-item"><a href="backend-01-fastapi.html">🚀 FastAPI Basics</a></li>
+            <li class="nav-item"><a href="backend-02-routes.html">🛤️ Routes & Endpoints</a></li>
+            <li class="nav-item"><a href="backend-03-database.html">🔌 Database Connection</a></li>
+            <li class="nav-item active"><a href="backend-04-queries.html">📝 SQL Queries</a></li>
+            <li class="nav-item"><a href="backend-05-json.html">📦 JSON Responses</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📝 SQL Queries</h1>
+            <p class="subtitle">Execute SQL from Python and work with results</p>
+        </header>
+
+        <section class="section">
+            <h2>Executing Queries</h2>
+            <p>Use <code>cur.execute()</code> to run SQL:</p>
+            <div class="code-block">
+                cur.execute(<span class="string">"SELECT * FROM states"</span>)
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Fetching Results</h2>
+            <table class="data-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Returns</th>
+                    <th>Use When</th>
+                </tr>
+                <tr>
+                    <td><code>fetchall()</code></td>
+                    <td>List of all rows</td>
+                    <td>Getting multiple rows</td>
+                </tr>
+                <tr>
+                    <td><code>fetchone()</code></td>
+                    <td>Single row</td>
+                    <td>Getting one result</td>
+                </tr>
+                <tr>
+                    <td><code>fetchmany(n)</code></td>
+                    <td>N rows</td>
+                    <td>Paginating results</td>
+                </tr>
+            </table>
+
+            <div class="code-block">
+                cur.execute(<span class="string">"SELECT * FROM states"</span>)
+
+                <span class="comment"># Get all rows</span>
+                rows = cur.fetchall()
+                <span class="comment"># Returns: [('chhattisgarh',), ('gujarat',), ...]</span>
+
+                <span class="comment"># Get one row</span>
+                row = cur.fetchone()
+                <span class="comment"># Returns: ('chhattisgarh',)</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Real Example: Volatility Query</h2>
+            <p>This query calculates yield volatility for each crop:</p>
+            <div class="code-block">
+                query = <span class="string">"""
+                    SELECT
+                    c.name as crop_name,
+                    (STDDEV(cs.yield_kg_ha) /
+                    NULLIF(AVG(cs.yield_kg_ha), 0)) * 100 as volatility_cv
+                    FROM crop_statistics cs
+                    JOIN crops c ON cs.crop_id = c.id
+                    GROUP BY c.name
+                    ORDER BY volatility_cv DESC;
+                    """</span>
+
+                cur.execute(query)
+                rows = cur.fetchall()
+
+                <span class="comment"># rows = [</span>
+                <span class="comment"># ('soyabean', 85.3),</span>
+                <span class="comment"># ('cotton', 72.1),</span>
+                <span class="comment"># ...</span>
+                <span class="comment"># ]</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Parameterized Queries</h2>
+            <p>Never use string formatting for user input — use parameters to prevent SQL injection:</p>
+            <div class="code-block">
+                <span class="comment"># ❌ DANGEROUS - SQL Injection risk!</span>
+                query = <span class="string">f"SELECT * FROM states WHERE name = '{user_input}'"</span>
+
+                <span class="comment"># ✅ SAFE - Parameterized query</span>
+                query = <span class="string">"SELECT * FROM states WHERE name = %s"</span>
+                cur.execute(query, (user_input,))
+            </div>
+
+            <div class="info-box warning">
+                <div class="info-box-title">⚠️ SQL Injection</div>
+                <p>If a user enters <code>'; DROP TABLE states; --</code> as input, the dangerous query would delete
+                    your table! Parameters prevent this.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Multi-line SQL Strings</h2>
+            <p>Use triple quotes for readable multi-line queries:</p>
+            <div class="code-block">
+                query = <span class="string">"""
+                    WITH yearly_total AS (
+                    SELECT year, SUM(area_1000_ha) as total_area
+                    FROM crop_statistics
+                    GROUP BY year
+                    )
+                    SELECT ...
+                    """</span>
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="backend-03-database.html" class="prev-page">← Database Connection</a>
+            <a href="backend-05-json.html" class="next-page">JSON Responses →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

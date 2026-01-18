@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts with Plotly | Frontend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🖥️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Frontend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="frontend-index.html">🏠 Frontend Intro</a></li>
+            <li class="nav-item"><a href="frontend-01-react-basics.html">⚛️ React Basics</a></li>
+            <li class="nav-item"><a href="frontend-02-components.html">🧩 Components</a></li>
+            <li class="nav-item"><a href="frontend-03-state.html">🔄 State & Effects</a></li>
+            <li class="nav-item"><a href="frontend-04-api.html">🌐 API Calls</a></li>
+            <li class="nav-item"><a href="frontend-05-routing.html">🛤️ Routing</a></li>
+            <li class="nav-item active"><a href="frontend-06-plotly.html">📊 Charts with Plotly</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>📊 Charts with Plotly</h1>
+            <p class="subtitle">Transform API data into beautiful, interactive visualizations</p>
+        </header>
+
+        <section class="section">
+            <h2>What is Plotly?</h2>
+            <p><strong>Plotly.js</strong> is a powerful charting library that creates interactive, publication-quality
+                graphs. <strong>react-plotly.js</strong> is its React wrapper.</p>
+
+            <h3>Why Plotly for Our Project?</h3>
+            <ul>
+                <li>✅ Interactive (zoom, pan, hover)</li>
+                <li>✅ Many chart types (bar, line, heatmap, etc.)</li>
+                <li>✅ Highly customizable styling</li>
+                <li>✅ Works great with React</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Installing react-plotly.js</h2>
+            <div class="code-block">
+                <span class="comment"># Install Plotly and its React wrapper</span>
+                npm install react-plotly.js plotly.js
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Basic Usage</h2>
+            <p>The <code>Plot</code> component takes two main props: <code>data</code> and <code>layout</code>.</p>
+
+            <div class="code-block">
+                <span class="keyword">import</span> Plot <span class="keyword">from</span> <span
+                    class="string">'react-plotly.js'</span>;
+
+                <span class="keyword">function</span> <span class="function">SimpleChart</span>() {
+                <span class="keyword">return</span> (
+                <span class="string">&lt;Plot
+                    <span class="comment">{/* Data defines WHAT to show */}</span>
+                    data={[
+                    {
+                    x: [<span class="string">'Rice'</span>, <span class="string">'Wheat'</span>, <span
+                        class="string">'Cotton'</span>],
+                    y: [45, 32, 18],
+                    type: <span class="string">'bar'</span>,
+                    }
+                    ]}
+
+                    <span class="comment">{/* Layout defines HOW it looks */}</span>
+                    layout={{
+                    title: <span class="string">'Crop Production'</span>,
+                    width: 700,
+                    height: 400,
+                    }}
+                    /&gt;</span>
+                );
+                }
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Chart Types in Our App</h2>
+            <p>We use different chart types for different analytics:</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Page</th>
+                    <th>Chart Type</th>
+                    <th>Why This Type?</th>
+                </tr>
+                <tr>
+                    <td>Dominance</td>
+                    <td><strong>Stacked Area</strong></td>
+                    <td>Shows composition over time (parts of a whole)</td>
+                </tr>
+                <tr>
+                    <td>Efficiency</td>
+                    <td><strong>Heatmap</strong></td>
+                    <td>Shows values across two dimensions (crop × year)</td>
+                </tr>
+                <tr>
+                    <td>Volatility</td>
+                    <td><strong>Horizontal Bar</strong></td>
+                    <td>Compares single values across categories</td>
+                </tr>
+                <tr>
+                    <td>Production</td>
+                    <td><strong>Heatmap</strong></td>
+                    <td>Shows values across state × year</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Real Example: Volatility Bar Chart</h2>
+            <p>Here's the complete chart code from our VolatilityPage:</p>
+
+            <div class="code-block">
+                <span class="keyword">const</span> chartData = [{
+                <span class="comment">// Chart type</span>
+                type: <span class="string">'bar'</span>,
+                orientation: <span class="string">'h'</span>, <span class="comment">// Horizontal bars</span>
+
+                <span class="comment">// Data from API</span>
+                x: data.map(d => d.volatility_cv), <span class="comment">// Values (bar length)</span>
+                y: data.map(d => d.crop_name), <span class="comment">// Labels</span>
+
+                <span class="comment">// Styling - gradient colors</span>
+                marker: {
+                color: data.map((_, i) => {
+                <span class="comment">// Generate gradient from red to orange</span>
+                <span class="keyword">const</span> ratio = i / data.length;
+                <span class="keyword">return</span> <span class="string">`rgb(${239 - ratio * 30}, ${68 + ratio * 50},
+                    ${68 + ratio * 20})`</span>;
+                }),
+                <span class="keyword">line</span>: { width: <span class="number">0</span> }
+                },
+
+                <span class="comment">// Hover info</span>
+                hovertemplate: <span class="string">'%{y}: %{x:.1f}% volatility&lt;extra&gt;&lt;/extra&gt;'</span>,
+                }];
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Chart Layout Configuration</h2>
+            <p>The layout object controls everything about the chart's appearance:</p>
+
+            <div class="code-block">
+                <span class="keyword">const</span> chartLayout = {
+                <span class="comment">// Size</span>
+                autosize: <span class="keyword">true</span>,
+                height: <span class="number">500</span>,
+
+                <span class="comment">// Background (transparent for our dark theme)</span>
+                paper_bgcolor: <span class="string">'rgba(0,0,0,0)'</span>,
+                plot_bgcolor: <span class="string">'rgba(0,0,0,0)'</span>,
+
+                <span class="comment">// Margins</span>
+                margin: { l: <span class="number">120</span>, r: <span class="number">40</span>, t: <span
+                    class="number">20</span>, b: <span class="number">60</span> },
+
+                <span class="comment">// X-Axis styling</span>
+                xaxis: {
+                title: { text: <span class="string">'Volatility (%)'</span>, font: { color: <span
+                    class="string">'#94a3b8'</span> } },
+                tickfont: { color: <span class="string">'#94a3b8'</span> },
+                gridcolor: <span class="string">'rgba(100,116,139,0.2)'</span>,
+                zerolinecolor: <span class="string">'rgba(100,116,139,0.3)'</span>,
+                },
+
+                <span class="comment">// Y-Axis styling</span>
+                yaxis: {
+                tickfont: { color: <span class="string">'#e2e8f0'</span> },
+                gridcolor: <span class="string">'transparent'</span>,
+                },
+
+                <span class="comment">// Interactive features</span>
+                hovermode: <span class="string">'y unified'</span>,
+                showlegend: <span class="keyword">false</span>,
+                };
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Making Charts Responsive</h2>
+            <p>Use the <code>config</code> prop and <code>useResizeHandler</code> for responsive charts:</p>
+
+            <div class="code-block">
+                <span class="string">&lt;Plot
+                    data={chartData}
+                    layout={chartLayout}
+
+                    <span class="comment">{/* Responsive configuration */}</span>
+                    useResizeHandler={true}
+                    style={{ width: '100%', height: '100%' }}
+
+                    <span class="comment">{/* Toolbar configuration */}</span>
+                    config={{
+                    responsive: true,
+                    displayModeBar: true,
+                    modeBarButtonsToRemove: [
+                    'zoom2d', 'pan2d', 'select2d', 'lasso2d'
+                    ],
+                    }}
+                    /&gt;</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Data Transformation Pattern</h2>
+            <p>Often you need to reshape API data for Plotly. Here's how:</p>
+
+            <div class="code-block">
+                <span class="comment">// API returns:</span>
+                <span class="comment">// [{ crop_name: "rice", volatility_cv: 45.2 }, ...]</span>
+
+                <span class="comment">// Plotly needs separate arrays:</span>
+                <span class="keyword">const</span> x = data.map(d => d.volatility_cv); <span class="comment">// [45.2,
+                    32.1, ...]</span>
+                <span class="keyword">const</span> y = data.map(d => d.crop_name); <span class="comment">// ["rice",
+                    "wheat", ...]</span>
+
+                <span class="comment">// For heatmaps, build a 2D array:</span>
+                <span class="keyword">const</span> zValues = years.map(year =>
+                crops.map(crop =>
+                data.find(d => d.year === year && d.crop === crop)?.value || <span class="number">0</span>
+                )
+                );
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>🎉 Frontend Path Complete!</h2>
+            <p>You now understand our entire React frontend. Take the quiz to test your knowledge!</p>
+            <a href="frontend-quiz.html" class="cta-button">Take the Quiz →</a>
+        </section>
+
+        <nav class="page-nav">
+            <a href="frontend-05-routing.html" class="prev-page">← Routing</a>
+            <a href="frontend-quiz.html" class="next-page">Quiz →</a>
+        </nav>
+    </main>
+</body>
+
+</html>

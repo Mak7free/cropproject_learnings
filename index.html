@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Analytics - Learning Guide</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">🌾</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Learning Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active"><a href="index.html">🏠 Introduction</a></li>
+            <li class="nav-item"><a href="01-csv-to-database.html">📊 CSV to Database</a></li>
+            <li class="nav-item"><a href="02-database-structures.html">🗄️ Database Structures</a></li>
+            <li class="nav-item"><a href="03-table-rules.html">📐 Table Design Rules</a></li>
+            <li class="nav-item"><a href="04-database-visualization.html">🎨 DB Visualization</a></li>
+            <li class="nav-item"><a href="05-backend-integration.html">⚙️ Backend & DB</a></li>
+            <li class="nav-item"><a href="06-quiz.html">📝 Quiz</a></li>
+        </ul>
+        <div style="padding: 16px; border-top: 1px solid var(--border-color); margin-top: 16px;">
+            <a href="backend-index.html" style="color: var(--accent-cyan); font-size: 13px; font-weight: 600;">→ Backend
+                Learning Path</a><br>
+            <a href="frontend-index.html"
+                style="color: var(--accent-cyan); font-size: 13px; font-weight: 600; margin-top: 8px; display: inline-block;">→
+                Frontend Learning Path</a>
+        </div>
+        <div class="progress-label">Your Progress</div>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-text">0 / 5 Modules</div>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="hero">
+            <div class="hero-badge">Full-Stack Web Development</div>
+            <h1>From Raw Data to<br><span class="gradient-text">Beautiful Analytics</span></h1>
+            <p class="hero-desc">Learn how to transform messy CSV files into a professional analytics dashboard. We'll
+                cover databases, backend APIs, and frontend visualization — from beginner to mastery.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Modules</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">~2hr</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label">Layers</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="architecture-overview">
+            <h2>The Three-Layer Architecture</h2>
+            <p>Modern web applications are built in layers. Each layer has a specific job:</p>
+
+            <div class="layer-diagram">
+                <div class="layer layer-frontend">
+                    <div class="layer-icon">🖥️</div>
+                    <div class="layer-content">
+                        <h3>Frontend</h3>
+                        <p>What users see and interact with</p>
+                        <div class="tech-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Plotly.js</span>
+                            <span class="tag">Tailwind</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="layer-arrow">↓ HTTP Requests ↑ JSON Responses</div>
+                <div class="layer layer-backend">
+                    <div class="layer-icon">⚙️</div>
+                    <div class="layer-content">
+                        <h3>Backend</h3>
+                        <p>Business logic & data processing</p>
+                        <div class="tech-tags">
+                            <span class="tag">FastAPI</span>
+                            <span class="tag">Python</span>
+                            <span class="tag">REST API</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="layer-arrow">↓ SQL Queries ↑ Result Sets</div>
+                <div class="layer layer-database">
+                    <div class="layer-icon">🗄️</div>
+                    <div class="layer-content">
+                        <h3>Database</h3>
+                        <p>Persistent data storage</p>
+                        <div class="tech-tags">
+                            <span class="tag">PostgreSQL</span>
+                            <span class="tag">SQL</span>
+                            <span class="tag">Tables</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="modules-grid">
+            <h2>Learning Modules</h2>
+
+            <div class="module-card" onclick="window.location='01-csv-to-database.html'">
+                <div class="module-number">01</div>
+                <div class="module-content">
+                    <h3>CSV to Database</h3>
+                    <p>Learn how raw Excel/CSV data gets transformed and loaded into a structured database.</p>
+                    <ul class="module-topics">
+                        <li>Understanding CSV structure</li>
+                        <li>Data normalization</li>
+                        <li>The ETL process</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='02-database-structures.html'">
+                <div class="module-number">02</div>
+                <div class="module-content">
+                    <h3>Database Structures</h3>
+                    <p>Explore common database patterns, relationships, and when to use each format.</p>
+                    <ul class="module-topics">
+                        <li>Relational vs NoSQL</li>
+                        <li>Primary & Foreign Keys</li>
+                        <li>One-to-Many relationships</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='03-table-rules.html'">
+                <div class="module-number">03</div>
+                <div class="module-content">
+                    <h3>Table Design Rules</h3>
+                    <p>Master the principles of good database design that professionals follow.</p>
+                    <ul class="module-topics">
+                        <li>Normalization (1NF, 2NF, 3NF)</li>
+                        <li>Naming conventions</li>
+                        <li>Data types & constraints</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='04-database-visualization.html'">
+                <div class="module-number">04</div>
+                <div class="module-content">
+                    <h3>Database Visualization</h3>
+                    <p>See beautiful CSS mockups of database tables and their relationships.</p>
+                    <ul class="module-topics">
+                        <li>Entity-Relationship diagrams</li>
+                        <li>Visual table representations</li>
+                        <li>Data flow visualization</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='05-backend-integration.html'">
+                <div class="module-number">05</div>
+                <div class="module-content">
+                    <h3>Backend & Database</h3>
+                    <p>Understand how Python/FastAPI connects to and queries the database.</p>
+                    <ul class="module-topics">
+                        <li>Database connections</li>
+                        <li>SQL query execution</li>
+                        <li>REST API responses</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Begin?</h2>
+            <p>Start with Module 1 to learn how raw CSV data becomes a structured database.</p>
+            <a href="01-csv-to-database.html" class="cta-button">Start Learning →</a>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Learning Path | Crop Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Backend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active"><a href="backend-index.html">🏠 Backend Intro</a></li>
+            <li class="nav-item"><a href="backend-01-fastapi.html">🚀 FastAPI Basics</a></li>
+            <li class="nav-item"><a href="backend-02-routes.html">🛤️ Routes & Endpoints</a></li>
+            <li class="nav-item"><a href="backend-03-database.html">🔌 Database Connection</a></li>
+            <li class="nav-item"><a href="backend-04-queries.html">📝 SQL Queries</a></li>
+            <li class="nav-item"><a href="backend-05-json.html">📦 JSON Responses</a></li>
+            <li class="nav-item"><a href="backend-quiz.html">📝 Quiz</a></li>
+        </ul>
+        <div style="padding: 16px; border-top: 1px solid var(--border-color); margin-top: auto;">
+            <a href="index.html" style="color: var(--text-muted); font-size: 13px;">← Back to Database Path</a>
+        </div>
+    </nav>
+
+    <main class="content">
+        <header class="hero">
+            <div class="hero-badge">Python Backend Development</div>
+            <h1>Building APIs with<br><span class="gradient-text">FastAPI & PostgreSQL</span></h1>
+            <p class="hero-desc">Learn how to create a REST API that connects a frontend to a database. We'll use
+                Python, FastAPI, and psycopg2 — the exact stack used in this project.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">Modules</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">~1.5hr</div>
+                    <div class="stat-label">Duration</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">Python</div>
+                    <div class="stat-label">Language</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="section">
+            <h2>What You'll Learn</h2>
+            <div class="layer-diagram">
+                <div class="layer layer-backend" style="flex-direction: column; align-items: flex-start;">
+                    <h3 style="margin: 0 0 16px 0;">Backend Responsibilities</h3>
+                    <ul style="color: var(--text-secondary); line-height: 2;">
+                        <li>✅ Receive HTTP requests from the frontend</li>
+                        <li>✅ Validate and parse request data</li>
+                        <li>✅ Connect to the PostgreSQL database</li>
+                        <li>✅ Execute SQL queries</li>
+                        <li>✅ Transform results into JSON</li>
+                        <li>✅ Send responses back to the frontend</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="modules-grid">
+            <h2>Learning Modules</h2>
+
+            <div class="module-card" onclick="window.location='backend-01-fastapi.html'">
+                <div class="module-number">01</div>
+                <div class="module-content">
+                    <h3>FastAPI Basics</h3>
+                    <p>Introduction to FastAPI framework, why it's great for APIs, and project setup.</p>
+                    <ul class="module-topics">
+                        <li>What is FastAPI?</li>
+                        <li>Installing dependencies</li>
+                        <li>Running uvicorn server</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='backend-02-routes.html'">
+                <div class="module-number">02</div>
+                <div class="module-content">
+                    <h3>Routes & Endpoints</h3>
+                    <p>Learn how to define API endpoints and handle different HTTP methods.</p>
+                    <ul class="module-topics">
+                        <li>GET requests</li>
+                        <li>Route decorators</li>
+                        <li>Path parameters</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='backend-03-database.html'">
+                <div class="module-number">03</div>
+                <div class="module-content">
+                    <h3>Database Connection</h3>
+                    <p>Connect Python to PostgreSQL using psycopg2 library.</p>
+                    <ul class="module-topics">
+                        <li>psycopg2 driver</li>
+                        <li>Connection strings</li>
+                        <li>Cursor objects</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='backend-04-queries.html'">
+                <div class="module-number">04</div>
+                <div class="module-content">
+                    <h3>SQL Queries</h3>
+                    <p>Execute SQL from Python and handle the results.</p>
+                    <ul class="module-topics">
+                        <li>cur.execute()</li>
+                        <li>fetchall() vs fetchone()</li>
+                        <li>Parameterized queries</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+
+            <div class="module-card" onclick="window.location='backend-05-json.html'">
+                <div class="module-number">05</div>
+                <div class="module-content">
+                    <h3>JSON Responses</h3>
+                    <p>Transform database rows into frontend-ready JSON.</p>
+                    <ul class="module-topics">
+                        <li>RealDictCursor</li>
+                        <li>Data transformation</li>
+                        <li>FastAPI auto-JSON</li>
+                    </ul>
+                </div>
+                <div class="module-arrow">→</div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Build APIs?</h2>
+            <p>Start with Module 1 to learn FastAPI fundamentals.</p>
+            <a href="backend-01-fastapi.html" class="cta-button">Start Learning →</a>
+        </section>
+    </main>
+</body>
+
+</html>

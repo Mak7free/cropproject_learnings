@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Routes & Endpoints | Backend Path</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">⚙️</span>
+            <span class="logo-text">CropAnalytics</span>
+            <span class="logo-sub">Backend Path</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="backend-index.html">🏠 Backend Intro</a></li>
+            <li class="nav-item"><a href="backend-01-fastapi.html">🚀 FastAPI Basics</a></li>
+            <li class="nav-item active"><a href="backend-02-routes.html">🛤️ Routes & Endpoints</a></li>
+            <li class="nav-item"><a href="backend-03-database.html">🔌 Database Connection</a></li>
+            <li class="nav-item"><a href="backend-04-queries.html">📝 SQL Queries</a></li>
+            <li class="nav-item"><a href="backend-05-json.html">📦 JSON Responses</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header class="page-header">
+            <h1>🛤️ Routes & Endpoints</h1>
+            <p class="subtitle">Learn how to define API endpoints that handle HTTP requests</p>
+        </header>
+
+        <section class="section">
+            <h2>What is a Route?</h2>
+            <p>A <strong>route</strong> maps a URL path to a Python function. When a user (or frontend) visits that URL,
+                the function runs.</p>
+
+            <div class="code-block">
+                @app.get(<span class="string">"/api/volatility"</span>)
+                <span class="keyword">def</span> <span class="function">get_volatility</span>():
+                <span class="keyword">return</span> {<span class="string">"data"</span>: <span
+                    class="string">"..."</span>}
+
+                <span class="comment"># When someone visits: GET http://localhost:8000/api/volatility</span>
+                <span class="comment"># FastAPI calls get_volatility() and returns its result</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Our Project's Endpoints</h2>
+            <p>The Crop Analytics API has these routes:</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Path</th>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>GET</code></td>
+                    <td><code>/</code></td>
+                    <td>read_root()</td>
+                    <td>Health check</td>
+                </tr>
+                <tr>
+                    <td><code>GET</code></td>
+                    <td><code>/api/dominance</code></td>
+                    <td>get_dominance()</td>
+                    <td>Crop area percentages</td>
+                </tr>
+                <tr>
+                    <td><code>GET</code></td>
+                    <td><code>/api/efficiency</code></td>
+                    <td>get_efficiency()</td>
+                    <td>Yield efficiency scores</td>
+                </tr>
+                <tr>
+                    <td><code>GET</code></td>
+                    <td><code>/api/volatility</code></td>
+                    <td>get_volatility()</td>
+                    <td>Crop yield variance</td>
+                </tr>
+                <tr>
+                    <td><code>GET</code></td>
+                    <td><code>/api/production</code></td>
+                    <td>get_production()</td>
+                    <td>Production by state/year</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>HTTP Methods</h2>
+            <p>Different methods for different actions:</p>
+
+            <div class="code-block">
+                @app.get(<span class="string">"/items"</span>) <span class="comment"># GET = Read data</span>
+                @app.post(<span class="string">"/items"</span>) <span class="comment"># POST = Create new data</span>
+                @app.put(<span class="string">"/items/1"</span>) <span class="comment"># PUT = Update existing
+                    data</span>
+                @app.delete(<span class="string">"/items/1"</span>) <span class="comment"># DELETE = Remove data</span>
+
+                <span class="comment"># Our project only uses GET (read-only analytics)</span>
+            </div>
+
+            <div class="info-box note">
+                <div class="info-box-title">💡 REST API Convention</div>
+                <p>Analytics APIs are typically read-only, so we only use GET requests. A full CRUD app would use all
+                    HTTP methods.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Route Naming Patterns</h2>
+            <p>Follow these conventions for clean APIs:</p>
+
+            <table class="data-table">
+                <tr>
+                    <th>Pattern</th>
+                    <th>Example</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>/api/resource</td>
+                    <td><code>/api/crops</code></td>
+                    <td>All crops</td>
+                </tr>
+                <tr>
+                    <td>/api/resource/{id}</td>
+                    <td><code>/api/crops/1</code></td>
+                    <td>Specific crop</td>
+                </tr>
+                <tr>
+                    <td>/api/resource/action</td>
+                    <td><code>/api/dominance</code></td>
+                    <td>Calculated metric</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Full Endpoint Example</h2>
+            <p>Here's a complete endpoint from our project:</p>
+
+            <div class="code-block">
+                @app.get(<span class="string">"/api/volatility"</span>)
+                <span class="keyword">def</span> <span class="function">get_volatility</span>():
+                <span class="string">"""
+                    Returns crop yield volatility (coefficient of variation).
+                    Used for: Horizontal Bar Chart
+                    """</span>
+                logger.info(<span class="string">"📥 GET /api/volatility"</span>)
+
+                conn = get_db_connection()
+                cur = conn.cursor(cursor_factory=RealDictCursor)
+
+                <span class="keyword">try</span>:
+                query = <span class="string">"""
+                    SELECT c.name as crop_name,
+                    (STDDEV(cs.yield_kg_ha) /
+                    NULLIF(AVG(cs.yield_kg_ha), 0)) * 100
+                    as volatility_cv
+                    FROM crop_statistics cs
+                    JOIN crops c ON cs.crop_id = c.id
+                    GROUP BY c.name
+                    ORDER BY volatility_cv DESC;
+                    """</span>
+
+                cur.execute(query)
+                rows = cur.fetchall()
+                logger.info(<span class="string">f"📤 Returning {len(rows)} records"</span>)
+                <span class="keyword">return</span> rows
+
+                <span class="keyword">finally</span>:
+                cur.close()
+                conn.close()
+            </div>
+        </section>
+
+        <nav class="page-nav">
+            <a href="backend-01-fastapi.html" class="prev-page">← FastAPI Basics</a>
+            <a href="backend-03-database.html" class="next-page">Database Connection →</a>
+        </nav>
+    </main>
+</body>
+
+</html>
